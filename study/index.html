@@ -1,0 +1,238 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>VCC Towers Shadow Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an independent technical study for council, planners and co-op members
+   IDEA a shadow-study sheet, the same kind of plan the City published, with the new shade in red
+   PICTURE the plan map itself, switchable by date and time, beside the sun figures for that moment
+   COLOUR white ground, ink, shade red #d7301f leading, co-op blue and garden green as in the maps
+   TYPE Space Grotesk 600 titles + Inter text
+   LAYOUT laptop: title strip, then map left and figures right; phone: title, map, controls, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#16181c,#eceef2);--mute:light-dark(#5b6068,#a3a8b1);--line:light-dark(#dfe2e7,#2c3038);--red:#d7301f;--redsoft:light-dark(#fbe3df,#3a1e1b);--blue:light-dark(#08519c,#7db7ea);--green:light-dark(#238b45,#6cc58a);--panel:light-dark(#f6f7f9,#1a1c21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);max-width:26ch}
+h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:12px;max-width:40ch}
+.lede{font-size:18px;max-width:68ch;margin:14px 0 0}
+.note{color:var(--mute);font-size:14px;margin:8px 0 0;max-width:80ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-top:22px}
+.kpi{border-top:3px solid var(--red);padding-top:8px}
+.kpi b{display:block;font:600 clamp(28px,3.4vw,40px)/1.05 "Space Grotesk",sans-serif;color:var(--red)}
+.kpi span{font-size:14px;color:var(--mute)}
+.viewer{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.map{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.map img{display:block;width:100%;height:auto}
+.ctrls{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.ctrls button{font:600 14px Inter,sans-serif;padding:9px 12px;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.ctrls button:hover{border-color:var(--ink)}
+.ctrls button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctrls button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.lab{font-size:14px;color:var(--mute);margin:14px 0 6px}
+.sunline{font:600 20px "Space Grotesk",sans-serif;margin:16px 0 10px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.track{height:12px;background:var(--panel);border:1px solid var(--line);border-radius:2px;position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:1px}
+.today i{background:#8a8f98}.prop i{background:var(--red)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rec{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.rec h3{font:600 15px Inter,sans-serif;margin:0}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+thead th{font-weight:600;vertical-align:bottom}
+td{font-variant-numeric:tabular-nums}
+td.loss{color:var(--red);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.fig img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+ul{padding-left:1.2em;margin:8px 0}li{margin:4px 0;max-width:75ch}
+.alt{background:var(--panel)}
+@media(max-width:860px){.viewer,.two{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.bar{grid-template-columns:7.5em minmax(0,1fr) 3em}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>The proposed VCC towers would take the after-work sun from China Creek, and more of the morning sun from China Creek North Park</h1>
+<p class="lede">An independent shadow study of the six towers in the City's Phase 2 concept, looking at the times people actually use the China Creek Housing Co-op courtyard, its rooftop solar array and the community garden. On weekday afternoons from spring to fall, 3:30 to 6 pm, most of that sun is lost. Three towers cause it: T5 on the garden, and T4, T5 and T6 together on the co-op, with T5 the largest. In the morning T1 and T2 add to the shade the CCEAI, now under construction, already casts on China Creek North Park, mostly before the 10 am time the City tests.</p>
+<div class="kpis">
+<div class="kpi"><b>57-66%</b><span>less direct sun on the co-op's solar roof, weekdays 3:30 to 6 pm, March to September</span></div>
+<div class="kpi"><b>62-65%</b><span>less direct sun in the co-op courtyard over the same hours</span></div>
+<div class="kpi"><b>48-58%</b><span>less direct sun in the China Creek Community Garden</span></div>
+<div class="kpi"><b>13-17%</b><span>less electricity from the co-op's 44 kW solar array, about 6,300 to 8,200 kWh a year (indicative)</span></div>
+<div class="kpi"><b>Up to 23%</b><span>more of China Creek North Park in shade on spring and fall mornings, on top of the shade from the CCEAI now under construction</span></div>
+<div class="kpi"><b>4-12%</b><span>less sun across a weekend day, 10 am to 4 pm, almost all of it after 2:30 pm</span></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap viewer">
+<div>
+<div class="ctrls" id="dates" role="group" aria-label="Date"></div>
+<div class="ctrls" id="times" role="group" aria-label="Time"></div>
+<div class="map"><img id="mapimg" alt="Shadow map" width="1080" height="890"></div>
+<div class="key"><span><i style="background:#6b6b6b;opacity:.6"></i>Shade today that remains</span><span><i style="background:#d7301f;opacity:.7"></i>New shade from the towers</span><span><i style="background:#3b3b3b"></i>Proposed tower, storeys</span><span><i style="background:#9a9a9a;border:1px solid #333"></i>Podium (assumed 13 m)</span><span><i style="border:2px dashed #6a3d9a"></i>CCEAI, under construction</span><span><i style="border:2px solid #08519c"></i>Co-op</span><span><i style="border:2px solid #238b45"></i>Garden</span><span><i style="border:2px solid #238b45;background:#d6e9c6"></i>China Creek North Park</span></div>
+</div>
+<div>
+<div class="sunline" id="sunline"></div>
+<p class="note" id="sunnote"></p>
+<div id="recs"></div>
+<p class="note">Bars show the share of each space in direct sun at that moment. Grey is today, red is with the proposed towers. The map covers all of China Creek North Park, at the top left. Choose 8 am or 9 am to see the towers' morning shadows cross it.</p>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Hours of direct sun in the times people use these spaces</h2>
+<p class="note" style="margin-bottom:14px">Area-weighted hours of direct sun in each window, today and with the proposed towers. Weekday 3:30 to 6 pm is after school and work. Weekend 10 am to 4 pm is gardening and play time. Clock times are Pacific Daylight Time, except December (Pacific Standard Time). May 1 and August 12 have the same sun path, as do March 20 and September 22.</p>
+<div class="scroll"><table>
+<thead><tr><th rowspan="2">Date</th><th rowspan="2">Window</th><th colspan="3">Co-op roof (solar)</th><th colspan="3">Co-op courtyard</th><th colspan="3">Community garden</th></tr>
+<tr><th>Today h</th><th>Towers h</th><th>Change</th><th>Today h</th><th>Towers h</th><th>Change</th><th>Today h</th><th>Towers h</th><th>Change</th></tr></thead>
+<tbody><tr><td>June 21</td><td>Weekday 15:30 to 18:00</td><td>2.4</td><td>1.0</td><td class='loss'>-57%</td><td>1.3</td><td>0.5</td><td class='loss'>-62%</td><td>2.5</td><td>1.0</td><td class='loss'>-58%</td></tr><tr><td>June 21</td><td>Weekend 10:00 to 16:00</td><td>5.8</td><td>5.4</td><td class='loss'>-7%</td><td>3.2</td><td>2.8</td><td class='loss'>-11%</td><td>6.0</td><td>5.5</td><td class='loss'>-8%</td></tr><tr><td>May 1 / Aug 12</td><td>Weekday 15:30 to 18:00</td><td>2.4</td><td>0.8</td><td class='loss'>-66%</td><td>1.3</td><td>0.4</td><td class='loss'>-65%</td><td>2.5</td><td>1.1</td><td class='loss'>-55%</td></tr><tr><td>May 1 / Aug 12</td><td>Weekend 10:00 to 16:00</td><td>5.8</td><td>5.0</td><td class='loss'>-12%</td><td>2.9</td><td>2.5</td><td class='loss'>-11%</td><td>5.9</td><td>5.5</td><td class='loss'>-6%</td></tr><tr><td>Equinox</td><td>Weekday 15:30 to 18:00</td><td>2.4</td><td>0.9</td><td class='loss'>-61%</td><td>1.1</td><td>0.4</td><td class='loss'>-65%</td><td>2.5</td><td>1.3</td><td class='loss'>-48%</td></tr><tr><td>Equinox</td><td>Weekend 10:00 to 16:00</td><td>5.6</td><td>5.2</td><td class='loss'>-6%</td><td>2.6</td><td>2.4</td><td class='loss'>-7%</td><td>5.7</td><td>5.5</td><td class='loss'>-4%</td></tr><tr><td>Dec 21</td><td>Weekday 15:30 to 18:00</td><td>0.5</td><td>0.3</td><td class='loss'>-44%</td><td>0.0</td><td>0.0</td><td class='loss'>n/a</td><td>0.0</td><td>0.0</td><td class='loss'>n/a</td></tr><tr><td>Dec 21</td><td>Weekend 10:00 to 16:00</td><td>5.4</td><td>5.0</td><td class='loss'>-6%</td><td>1.0</td><td>0.9</td><td class='loss'>-9%</td><td>3.0</td><td>2.9</td><td class='loss'>-3%</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>The loss starts around 2:30 pm and lasts until sunset</h2>
+<p>Through the morning and midday the towers' shadows fall to the north and west of the site, away from the co-op. From about 2:30 pm the sun moves behind T5, which stands next to the garden at the foot of Keith Drive, about 30 m from the co-op's property line. Its shadow crosses the garden first, then the courtyard and the solar roof. Later, as the sun moves further west, T4 and then T6 take over.</p>
+<p>From about 3 pm the roof loses more sun each hour. In early May and mid-August it is in near-total shadow from about 6 to 6:30 pm, around June 21 from about 5:40 to 6 pm, and at the equinox in the last minutes before sunset. In December the sun is low and the effect is small, because buildings and terrain already block most late-day sun.</p>
+<h2 style="margin-top:22px">Which towers cause it</h2>
+<p>T5 alone causes most of the garden's loss and nearly all of the weekend loss on the co-op. On weekday afternoons T4, T5 and T6 share the shade on the roof and courtyard, and T5 takes the most. Moving T5 west would mainly help the garden. Protecting the co-op's afternoon sun means reshaping T4 and T6 as well.</p><p class="note">Hours of weekday 3:30 to 6 pm sun each tower takes away on its own (worst of June, May/August and equinox). Towers overlap, so these do not add up to the total. T1, T2 and T3 cast no shade on these spaces.</p>
+<div class="scroll"><table>
+<thead><tr><th>Tower</th><th>Solar roof h</th><th>Courtyard h</th><th>Garden h</th></tr></thead>
+<tbody><tr><td>T1</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>T2</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>T3</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>T4</td><td>1.0</td><td>0.4</td><td>0.0</td></tr><tr><td>T5</td><td>1.3</td><td>0.6</td><td>1.2</td></tr><tr><td>T6</td><td>0.4</td><td>0.3</td><td>0.0</td></tr></tbody></table></div>
+</div>
+<div class="fig"><img src="img/sun_curves.png" alt="Share of each space in direct sun through the day, today and with towers, for four dates" loading="lazy"></div>
+</div></section>
+
+
+<section class="band alt" id="solar"><div class="wrap two">
+<div>
+<h2>What it means for the co-op's solar production</h2>
+<p>The co-op's array is 44 kW on 91 panels, about 30 kW facing south, 10 kW west and 3 kW east, each panel with its own microinverter. The installer's Aurora report (October 27, 2025) rates it at 47,040 kWh a year with 1.5% shading today. We ran each of its 16 array sections through a typical year of hourly Vancouver weather, with the sun and sky blocked wherever the towers stand, and applied the loss to the rated output.</p>
+<p>If the towers are built in the order T4, T5, then T6, the loss starts in the first phase:</p>
+<div class="scroll"><table>
+<thead><tr><th>Phase</th><th>Added loss, kWh/yr</th><th>Total loss, kWh/yr</th><th>Share of output</th><th>Total, $/yr</th></tr></thead>
+<tbody>
+<tr><td>Today</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Old VCC buildings removed</td><td>0</td><td>0</td><td>0%</td><td>$0</td></tr>
+<tr><td><b>1. T4 built</b></td><td>2,200 to 2,800</td><td>2,200 to 2,800</td><td class="loss">5 to 6%</td><td>$300 to $380</td></tr>
+<tr><td><b>2. T5 added</b></td><td>3,500 to 4,600</td><td>5,600 to 7,400</td><td class="loss">12 to 16%</td><td>$780 to $1,020</td></tr>
+<tr><td><b>3. T6, T1, T2 and T3 added</b></td><td>700 to 800</td><td>6,300 to 8,200</td><td class="loss">13 to 17%</td><td>$870 to $1,130</td></tr>
+</tbody></table></div>
+<p class="note">Lower figure: shading averaged over the whole roof. Higher figure: the west half of the roof, where most of the west-facing panels are. Dollars at $0.138 per kWh, the co-op's figure of $6,500 a year for 47,040 kWh. Over the array's 25-year life the total is about 157,000 to 205,000 kWh, or $22,000 to $28,000, before rate increases.</p>
+</div>
+<div>
+<h2>T5 takes about half, T4 about a third</h2>
+<p>T5, at Broadway and Keith, takes about half of the lost production, and T4, directly across Keith Drive, about a third. T6 and the north towers take the rest. Fixing only one tower leaves most of the loss. From the co-op's roof T6 is partly hidden behind T4, so if T4 were moved or cut back T6 would shade more of the roof. The three need to be designed together.</p>
+<p>The loss is largest from May to August, when the array makes most of its power: 14 to 21% of each month's output, against about 6 to 13% in winter. With T4 alone it is 6 to 9% of each summer month.</p>
+<p>Because T4 may come first, the sun-access rule needs to be part of the policy plan before the first rezoning.</p>
+<p class="note">Indicative estimate. Our model shades about 8% of the roof today, more than Aurora's 1.5%, because it averages over roof areas without panels, so the share lost to the towers is more reliable than the absolute kWh. Weather is the PVGIS typical year for Vancouver (ERA5). The firm number should come from the installer rerunning the Aurora model with the six towers added.</p>
+</div>
+</div></section>
+
+<section class="band" id="park"><div class="wrap viewer">
+<div>
+<h2>China Creek North Park loses more of its morning sun</h2>
+<p>The draft policy aims to "avoid new shadows on nearby parks", and the City's study checks this at 10 am and 4 pm on the equinox. The park is already losing morning sun. The Centre for Clean Energy and Automotive Innovation (CCEAI), now under construction at East 7th Avenue and Glen Drive, stands right across Glen from the park and shades part of it every spring, summer and fall morning. The towers would add to that shade, mainly T1 (40 storeys, at East 6th Avenue) and T2.</p>
+<div class="scroll"><table>
+<thead><tr><th>Date</th><th>CCEAI alone, worst moment</th><th>Towers add, worst moment</th><th>Towers add, at the City's 10 am test</th><th>CCEAI and towers together</th></tr></thead>
+<tbody>
+<tr><td>June 21</td><td>19% at 7:00 am</td><td class="loss">10% at 8:00 am</td><td>0%</td><td>26%</td></tr>
+<tr><td>May 1 / Aug 12</td><td>33% at 7:00 am</td><td class="loss">15% at 7:50 am</td><td>1%</td><td>42%</td></tr>
+<tr><td>Equinox</td><td>64% at 7:40 am</td><td class="loss">23% at 8:20 am</td><td class="loss">8%</td><td>69%</td></tr>
+<tr><td>Dec 21</td><td>about 0%</td><td class="loss">22% at 9:10 am</td><td class="loss">15%</td><td>23%</td></tr>
+</tbody></table></div>
+<p class="note">Share of the park's area shaded at that moment. "Towers add" is shade on top of the CCEAI's. "Together" compares with the park before the CCEAI. The CCEAI is about 42 m high in our model, from its 2023 permit drawings. At 38 m or 46 m the towers' added share at the equinox is 24% or 22%, so the result does not depend much on that assumption. Clock times are PDT, except December (PST).</p>
+<p>The worst of the towers' added shade falls between about 7:30 and 9:30 am, when people walk dogs, go to work and school, and use the park's paths and fields. The City's 10 am test misses most of it, yet even then about 8% of the park is in new shade at the equinox and 15% in December. Added to the CCEAI, the towers would leave up to 69% of the park in shade on spring and fall mornings. China Creek South Park, south of Broadway, gets almost no new shade.</p>
+<p>The park's morning sun is already being reduced, which is a reason to protect what is left. Moving floor area off T4, T5 and T6, as the co-op asks, should not simply move it onto T1 or T2. Any added height on the north towers needs to be tested against North Park's morning sun, together with the CCEAI, across the year and not at a single time.</p>
+</div>
+<div>
+<div class="ctrls" id="pk" role="group" aria-label="Park map"></div>
+<div class="map"><img id="pkimg" alt="Shadow map of China Creek North Park" width="800" height="788" loading="lazy"></div>
+<div class="key"><span><i style="background:#6b6b6b;opacity:.6"></i>Shade today that remains</span><span><i style="background:#d7301f;opacity:.7"></i>New shade from the towers</span><span><i style="background:#9a9a9a;border:1px solid #333"></i>Podium</span><span><i style="border:2px dashed #6a3d9a"></i>CCEAI, under construction (in both cases)</span><span><i style="border:2px solid #238b45"></i>China Creek North Park</span></div>
+</div>
+</div>
+<div class="wrap" style="margin-top:22px"><div class="fig"><img src="img/park_curves.png" alt="Share of China Creek North Park in direct sun through the day, today and with towers, for four dates" loading="lazy"></div>
+<p class="note">Share of China Creek North Park in direct sun through the day. The dashed grey line is before the CCEAI, and purple is the sun it takes. The dark line is today with the CCEAI, red is with the proposed towers added, and the dotted line marks the City's 10 am test time.</p></div>
+</section>
+
+<section class="band alt"><div class="wrap two">
+<div>
+<h2>Checked against the City's own September 4 pm study</h2>
+<p>The tower positions were traced from the shadow diagram on page 2 of the City's Phase 2 background document and placed on City street and property data. The comparison shows the same area as the City's diagram, with all shade in one dark tone as the City draws it. Our sun angles at 4 pm on September 22 are 28° high and 232° from north. Both show separate bands of tower shade crossing Keith Drive toward the co-op, with sun between them.</p><p>The traced shapes include podiums. The links between T2 and T3 and between T4 and T5 sit in the towers' own shade in the City's 10 am diagram, so they are lower than the towers. We take each tower as the tower top shown in the City's own shadow study, enlarged slightly so that the towers and podiums together come to about 1.3 million sq ft, the City's figure for housing. The rest of each traced shape is modelled as a 13 m podium. The City's massing may differ in places. The white block west of T1 in the City's diagram is the CCEAI, which we include in both cases.</p>
+<p>The City's study only asks whether parks are shaded at 10 am and 4 pm on the equinox. It does not look at neighbouring homes, the community garden, solar panels, the hours after 4 pm when people are home, or the early morning hours when the towers shade China Creek North Park. The City's 10 am diagram shows the towers' shadows reaching the eastern edge of North Park. Our model shows them crossing further into it, so we ask that the applicant's numbers for the park be published.</p>
+</div>
+<div class="fig"><img src="img/validate.png" alt="This model's September 22 4 pm map beside the City's diagram" loading="lazy"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>How it was made</h2>
+<ul>
+<li><b>Towers.</b> Six towers (T1 40, T2 32, T3 28, T4 29, T5 35 and T6 32 storeys) traced from the City's Phase 2 background document, page 2. Height taken as 3.1 m a storey plus 4 m, set on the ground level at each tower. Each tower's footprint is its tower top in the City's shadow study, enlarged slightly (about 500 to 585 m² each) so that the towers and podiums total about 1.3 million sq ft, with podiums counted as 4 storeys. The rest of each traced shape is modelled as a podium 13 m high.</li>
+<li><b>CCEAI.</b> The Centre for Clean Energy and Automotive Innovation (1111 East 7th Avenue), under construction since July 2024, is not in the 2009 building data. It is added in both cases, so the figures show only what the towers add. Footprint traced from the City's diagram (about 2,700 m²). Eight storeys, height from VCC's development permit elevations (Stantec, 2023): about 41 m from the ground floor to the top of the building, about 42 m above the ground in this model, with a small rooftop penthouse (not modelled) a further 7 m higher.</li>
+<li><b>Existing buildings.</b> City of Vancouver building footprints with measured roof heights (2009 open data). VCC buildings on the redevelopment site are removed in the proposed case, except Building B.</li>
+<li><b>Ground.</b> City of Vancouver 1 m elevation contours, so the slope from Broadway down to the co-op is part of the calculation.</li>
+<li><b>Sun.</b> NOAA solar position for Vancouver, every 10 minutes. Shade is traced on a 1 m grid by following each point toward the sun past every building and the ground.</li>
+<li><b>Spaces.</b> Solar roof is the co-op's whole roof (exact panel layout not modelled). Courtyard is all open ground on the co-op lot. Garden is the City-owned lot at the foot of Keith Drive. Solar production uses the 16 array sections, tilts and directions in the installer's Aurora report, hourly PVGIS weather, and the horizon of buildings and towers seen from each point on the co-op's roof, for both direct sun and sky light. The parks are the City's park boundaries for China Creek North Park and China Creek South Park, checked on a 2 m grid from sunrise to sunset.</li>
+</ul>
+</div>
+<div>
+<h2>Limits</h2>
+<ul>
+<li>This is an independent estimate, not the applicant's or the City's study. Tower positions may be off by a few metres, and the final design will change.</li>
+<li>Podium heights and the CCEAI's height are assumed, and other low buildings on the VCC site are not modelled, so new shade near the ground is if anything understated. The final massing may differ from the City's concept render.</li>
+<li>Park trees are not modelled. Where trees already shade parts of North Park the new loss there will be smaller, but the open fields and paths lose the full amount.</li>
+<li>Trees, and buildings completed since 2009 north of the site other than the CCEAI, are not included. None of them sit between the afternoon sun and the co-op.</li>
+<li>The solar production figures are indicative. The co-op's solar designer should rerun its Aurora model with these towers to confirm the lost generation.</li>
+</ul>
+<p class="note">Prepared December 2026 for the VCC Broadway Campus Phase 2 survey (shapeyourcity.ca/vcc-plan). Sources: City of Vancouver Open Data (building footprints 2009, property parcels, 1 m contours, streets, parks) and VCC Planning Program Phase 2 background document.</p>
+</div>
+</div></section>
+
+<script>
+{
+const D={"jun21": {"0800": {"el": 24.9, "az": 82, "roof_E": 73, "roof_P": 73, "courtyard_E": 30, "courtyard_P": 30, "garden_E": 46, "garden_P": 46, "park_E": 85, "park_P": 75}, "0900": {"el": 34.6, "az": 93, "roof_E": 80, "roof_P": 80, "courtyard_E": 42, "courtyard_P": 42, "garden_E": 75, "garden_P": 75, "park_E": 92, "park_P": 87}, "1000": {"el": 44.3, "az": 106, "roof_E": 89, "roof_P": 89, "courtyard_E": 43, "courtyard_P": 43, "garden_E": 91, "garden_P": 91, "park_E": 97, "park_P": 97}, "1200": {"el": 60.4, "az": 144, "roof_E": 96, "roof_P": 96, "courtyard_E": 51, "courtyard_P": 51, "garden_E": 100, "garden_P": 100, "park_E": 100, "park_P": 100}, "1400": {"el": 62.7, "az": 203, "roof_E": 99, "roof_P": 99, "courtyard_E": 56, "courtyard_P": 56, "garden_E": 100, "garden_P": 100, "park_E": 100, "park_P": 100}, "1530": {"el": 53.0, "az": 238, "roof_E": 99, "roof_P": 57, "courtyard_E": 56, "courtyard_P": 31, "garden_E": 100, "garden_P": 61, "park_E": 100, "park_P": 100}, "1600": {"el": 48.6, "az": 247, "roof_E": 98, "roof_P": 64, "courtyard_E": 55, "courtyard_P": 15, "garden_E": 100, "garden_P": 49, "park_E": 100, "park_P": 100}, "1700": {"el": 39.2, "az": 261, "roof_E": 98, "roof_P": 40, "courtyard_E": 54, "courtyard_P": 26, "garden_E": 100, "garden_P": 31, "park_E": 100, "park_P": 100}, "1800": {"el": 29.5, "az": 273, "roof_E": 95, "roof_P": 7, "courtyard_E": 52, "courtyard_P": 18, "garden_E": 97, "garden_P": 40, "park_E": 99, "park_P": 99}}, "may1": {"0800": {"el": 19.7, "az": 89, "roof_E": 69, "roof_P": 69, "courtyard_E": 32, "courtyard_P": 32, "garden_E": 33, "garden_P": 33, "park_E": 78, "park_P": 64}, "0900": {"el": 29.4, "az": 101, "roof_E": 75, "roof_P": 75, "courtyard_E": 31, "courtyard_P": 31, "garden_E": 54, "garden_P": 54, "park_E": 90, "park_P": 84}, "1000": {"el": 38.8, "az": 115, "roof_E": 88, "roof_P": 88, "courtyard_E": 37, "courtyard_P": 37, "garden_E": 82, "garden_P": 82, "park_E": 96, "park_P": 95}, "1200": {"el": 53.2, "az": 151, "roof_E": 96, "roof_P": 96, "courtyard_E": 47, "courtyard_P": 47, "garden_E": 100, "garden_P": 100, "park_E": 100, "park_P": 100}, "1400": {"el": 54.5, "az": 201, "roof_E": 99, "roof_P": 99, "courtyard_E": 52, "courtyard_P": 52, "garden_E": 100, "garden_P": 100, "park_E": 100, "park_P": 100}, "1530": {"el": 45.6, "az": 233, "roof_E": 98, "roof_P": 32, "courtyard_E": 51, "courtyard_P": 29, "garden_E": 100, "garden_P": 70, "park_E": 100, "park_P": 100}, "1600": {"el": 41.5, "az": 241, "roof_E": 98, "roof_P": 12, "courtyard_E": 51, "courtyard_P": 15, "garden_E": 100, "garden_P": 56, "park_E": 100, "park_P": 100}, "1700": {"el": 32.5, "az": 255, "roof_E": 97, "roof_P": 58, "courtyard_E": 49, "courtyard_P": 12, "garden_E": 100, "garden_P": 37, "park_E": 99, "park_P": 99}, "1800": {"el": 22.9, "az": 267, "roof_E": 97, "roof_P": 8, "courtyard_E": 50, "courtyard_P": 24, "garden_E": 94, "garden_P": 35, "park_E": 97, "park_P": 97}}, "equinox": {"0800": {"el": 9.1, "az": 100, "roof_E": 29, "roof_P": 29, "courtyard_E": 6, "courtyard_P": 6, "garden_E": 21, "garden_P": 21, "park_E": 44, "park_P": 29}, "0900": {"el": 18.4, "az": 112, "roof_E": 67, "roof_P": 67, "courtyard_E": 19, "courtyard_P": 19, "garden_E": 32, "garden_P": 32, "park_E": 82, "park_P": 62}, "1000": {"el": 27.0, "az": 126, "roof_E": 80, "roof_P": 80, "courtyard_E": 29, "courtyard_P": 29, "garden_E": 58, "garden_P": 58, "park_E": 94, "park_P": 86}, "1200": {"el": 38.9, "az": 159, "roof_E": 91, "roof_P": 91, "courtyard_E": 42, "courtyard_P": 42, "garden_E": 100, "garden_P": 100, "park_E": 100, "park_P": 100}, "1400": {"el": 39.4, "az": 198, "roof_E": 96, "roof_P": 96, "courtyard_E": 48, "courtyard_P": 48, "garden_E": 100, "garden_P": 100, "park_E": 100, "park_P": 100}, "1530": {"el": 31.8, "az": 224, "roof_E": 97, "roof_P": 68, "courtyard_E": 47, "courtyard_P": 33, "garden_E": 100, "garden_P": 80, "park_E": 99, "park_P": 99}, "1600": {"el": 28.2, "az": 232, "roof_E": 96, "roof_P": 32, "courtyard_E": 46, "courtyard_P": 27, "garden_E": 100, "garden_P": 66, "park_E": 99, "park_P": 99}, "1700": {"el": 19.8, "az": 245, "roof_E": 96, "roof_P": 21, "courtyard_E": 44, "courtyard_P": 8, "garden_E": 100, "garden_P": 43, "park_E": 95, "park_P": 95}, "1800": {"el": 10.6, "az": 258, "roof_E": 96, "roof_P": 49, "courtyard_E": 26, "courtyard_P": 7, "garden_E": 86, "garden_P": 31, "park_E": 66, "park_P": 66}}, "dec21": {"0800": {"el": -1.5, "az": 125, "roof_E": 0, "roof_P": 0, "courtyard_E": 0, "courtyard_P": 0, "garden_E": 0, "garden_P": 0, "park_E": 0, "park_P": 0}, "0900": {"el": 6.0, "az": 137, "roof_E": 63, "roof_P": 63, "courtyard_E": 1, "courtyard_P": 1, "garden_E": 6, "garden_P": 6, "park_E": 51, "park_P": 30}, "1000": {"el": 11.8, "az": 150, "roof_E": 79, "roof_P": 79, "courtyard_E": 10, "courtyard_P": 10, "garden_E": 29, "garden_P": 29, "park_E": 86, "park_P": 71}, "1200": {"el": 17.3, "az": 177, "roof_E": 89, "roof_P": 89, "courtyard_E": 21, "courtyard_P": 21, "garden_E": 74, "garden_P": 74, "park_E": 95, "park_P": 95}, "1400": {"el": 13.4, "az": 206, "roof_E": 94, "roof_P": 94, "courtyard_E": 25, "courtyard_P": 25, "garden_E": 58, "garden_P": 54, "park_E": 79, "park_P": 79}, "1530": {"el": 5.0, "az": 225, "roof_E": 95, "roof_P": 64, "courtyard_E": 9, "courtyard_P": 9, "garden_E": 6, "garden_P": 6, "park_E": 0, "park_P": 0}, "1600": {"el": 1.6, "az": 231, "roof_E": 70, "roof_P": 33, "courtyard_E": 0, "courtyard_P": 0, "garden_E": 0, "garden_P": 0, "park_E": 0, "park_P": 0}, "1700": {"el": -6.9, "az": 242, "roof_E": 0, "roof_P": 0, "courtyard_E": 0, "courtyard_P": 0, "garden_E": 0, "garden_P": 0, "park_E": 0, "park_P": 0}, "1800": {"el": -15.9, "az": 252, "roof_E": 0, "roof_P": 0, "courtyard_E": 0, "courtyard_P": 0, "garden_E": 0, "garden_P": 0, "park_E": 0, "park_P": 0}}};
+const DATES=[["jun21","June 21"],["may1","May 1 / Aug 12"],["equinox","Equinox"],["dec21","Dec 21"]];
+const TIMES=[["0800","8:00 am"],["0900","9:00 am"],["1000","10:00 am"],["1200","12:00 pm"],["1400","2:00 pm"],["1530","3:30 pm"],["1600","4:00 pm"],["1700","5:00 pm"],["1800","6:00 pm"]];
+const LONG={jun21:"June 21",may1:"May 1 and August 12",equinox:"March 20 and September 22",dec21:"December 21"};
+let st={d:"equinox",t:"1700"};
+const dEl=document.getElementById("dates"),tEl=document.getElementById("times");
+dEl.innerHTML=DATES.map(([k,l])=>`<button data-d="${k}">${l}</button>`).join("");
+tEl.innerHTML=TIMES.map(([k,l])=>`<button data-t="${k}">${l}</button>`).join("");
+const bar=(cls,v)=>`<div class="track ${cls}"><i style="width:${v}%"></i></div>`;
+function render(){
+  dEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===st.d));
+  tEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===st.t));
+  const img=document.getElementById("mapimg");
+  img.src=`img/${st.d}_${st.t}.png`;
+  const r=D[st.d][st.t]; const tl=TIMES.find(x=>x[0]===st.t)[1];
+  img.alt=`Shadow map for ${LONG[st.d]} at ${tl}`;
+  const sl=document.getElementById("sunline"),sn=document.getElementById("sunnote"),rc=document.getElementById("recs");
+  sl.textContent=`${LONG[st.d]}, ${tl}`;
+  if(r.el<=1){sn.textContent="The sun has set. No direct sun today or with the towers.";rc.innerHTML="";return;}
+  sn.textContent=`Sun ${r.el}° above the horizon, ${r.az}° from north.`;
+  const R=[["roof","Co-op solar roof"],["courtyard","Co-op courtyard"],["garden","Community garden"],["park","China Creek North Park"]];
+  rc.innerHTML=R.map(([k,l])=>`<div class="rec"><h3>${l}</h3>
+   <div class="bar"><span>Today</span>${bar("today",r[k+"_E"])}<span class="v">${r[k+"_E"]}%</span></div>
+   <div class="bar"><span>With towers</span>${bar("prop",r[k+"_P"])}<span class="v">${r[k+"_P"]}%</span></div></div>`).join("");
+}
+dEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.d=b.dataset.d;render();}});
+tEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.t=b.dataset.t;render();}});
+render();
+const PK=[["equinox_0800","Equinox 8 am"],["equinox_0900","Equinox 9 am"],["equinox_1000","Equinox 10 am"],["may1_0730","May / Aug 7:30 am"],["may1_0800","May / Aug 8 am"],["may1_0900","May / Aug 9 am"],["jun21_0800","June 21 8 am"],["jun21_0900","June 21 9 am"],["dec21_0930","Dec 21 9:30 am"],["dec21_1030","Dec 21 10:30 am"]];
+let pk="equinox_0800";const pkEl=document.getElementById("pk");
+pkEl.innerHTML=PK.map(([k,l])=>`<button data-k="${k}">${l}</button>`).join("");
+function pkRender(){pkEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===pk));const i=document.getElementById("pkimg");i.src=`img/park_${pk}.png`;i.alt=`Shadow map of China Creek North Park, ${PK.find(x=>x[0]===pk)[1]}`;}
+pkEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b){pk=b.dataset.k;pkRender();}});
+pkRender();
+}
+</script>
+
+</body></html>
