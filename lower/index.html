@@ -26,7 +26,7 @@ h1{font:600 clamp(24px,3vw,36px)/1.08 "Space Grotesk",Inter,sans-serif;letter-sp
 .labels span.sel{background:var(--red)}
 .labels span.place{background:none;color:#0b3d6e;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .labels span.place.g{color:#1c6b37}
-.labels span.place.s{color:#0e7c72}.labels span.place.r{color:#2b2f36;font-size:13px;letter-spacing:.04em;text-transform:uppercase}.labels span.place.t{color:#fff;background:#2a528c;padding:1px 6px;border-radius:3px;text-shadow:none}.labels span.place.p{color:#7a4a00}
+.labels span.place.s{color:#0e7c72}.labels span.place.q{color:#9a4f00}.labels span.place.r{color:#2b2f36;font-size:13px;letter-spacing:.04em;text-transform:uppercase}.labels span.place.t{color:#fff;background:#2a528c;padding:1px 6px;border-radius:3px;text-shadow:none}.labels span.place.p{color:#7a4a00}
 .hint{position:absolute;left:10px;bottom:10px;font-size:12px;color:#2b2d31;background:rgba(255,255,255,.85);padding:4px 8px;border-radius:4px}
 .views{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:70%}
 .views button{font:600 12px Inter,sans-serif;padding:6px 9px;border:0;border-radius:4px;background:rgba(255,255,255,.9);color:#16181c;cursor:pointer}
@@ -89,7 +89,7 @@ select{font:14px Inter,sans-serif;padding:5px 6px;border:1px solid var(--line);b
 <div class="views" id="views"><button data-v="over">Overview</button><button data-v="coop">Behind the co-op</button><button data-v="keith">Down Keith Drive</button><button data-v="bway">From Broadway, looking northeast</button><button data-v="park">From North Park</button><button data-v="top">Plan view</button><button data-v="all">Plan view, whole area</button></div>
 <div class="hint">Drag a tower to move it. Drag elsewhere to orbit, scroll or pinch to zoom.</div>
 </div>
-<div class="legend"><span><i id="shleg" style="background:#5b2c6f;opacity:.82"></i><b id="shlegt" style="font-weight:400">Shade</b></span><span><i style="background:#b9babd"></i>New building (City draft or lower option)</span><span><i style="background:#d9cbb4"></i>Podium (assumed height)</span><span><i style="background:#7fb1dc"></i>Co-op</span><span><i style="background:#8cc79c"></i>Community garden</span><span><i style="background:#cfe3bf;box-shadow:inset 0 0 0 2px #1c6b37"></i>China Creek North Park</span><span><i style="background:#cfe3bf;box-shadow:inset 0 0 0 2px #0e7c72"></i>China Creek South Park</span><span><i style="background:rgba(31,111,178,.15);box-shadow:inset 0 0 0 2px #1f6fb2"></i>Creek lid, kept open</span><span><i style="background:#c7cdd6"></i>The Hive, 2102 Keith Dr (nearly complete)</span><span><i style="background:#e9c58a"></i>1155 E 6th Ave towers (planned)</span><span><i style="background:#4a6fa5"></i>VCC-Clark SkyTrain station and line</span><span><i style="background:#fbfaf6;box-shadow:inset 0 0 0 2px #8f8a80"></i>Broadway and Clark Drive</span><span><i style="background:#f2c94c"></i>Sun and its path for the day</span></div>
+<div class="legend"><span><i id="shleg" style="background:#5b2c6f;opacity:.82"></i><b id="shlegt" style="font-weight:400">Shade</b></span><span><i style="background:#b9babd"></i>New building (City draft or lower option)</span><span><i style="background:#d9cbb4"></i>Podium (assumed height)</span><span><i style="background:#7fb1dc"></i>Co-op</span><span><i style="background:#8cc79c"></i>Community garden</span><span><i style="background:#cfe3bf;box-shadow:inset 0 0 0 2px #1c6b37"></i>China Creek North Park</span><span><i style="background:#cfe3bf;box-shadow:inset 0 0 0 2px #0e7c72"></i>China Creek South Park</span><span><i style="background:rgba(31,111,178,.15);box-shadow:inset 0 0 0 2px #1f6fb2"></i>Creek lid, kept open</span><span><i style="background:#efebe3;box-shadow:inset 0 0 0 2px #b35c00"></i>Queen Alexandra Elementary school grounds</span><span><i style="background:#c7cdd6"></i>The Hive, 2102 Keith Dr (nearly complete)</span><span><i style="background:#e9c58a"></i>1155 E 6th Ave towers (planned)</span><span><i style="background:#4a6fa5"></i>VCC-Clark SkyTrain station and line</span><span><i style="background:#fbfaf6;box-shadow:inset 0 0 0 2px #8f8a80"></i>Broadway and Clark Drive</span><span><i style="background:#f2c94c"></i>Sun and its path for the day</span></div>
 </div>
 
 <div class="side">
@@ -113,7 +113,7 @@ select{font:14px Inter,sans-serif;padding:5px 6px;border:1px solid var(--line);b
 <div class="box">
 <h2>Hours of sun on this date</h2>
 <div style="overflow-x:auto"><table id="hours"></table></div>
-<p class="sun" style="margin:6px 0 0">City draft is the City's concept, six towers of 28 to 40 storeys on podiums. Lower option is the mid-rise layout with the same floor area, including any changes you make below. North Park and South Park are each measured over the whole park.</p>
+<p class="sun" style="margin:6px 0 0">City draft is the City's concept, six towers of 28 to 40 storeys on podiums. Lower option is the mid-rise layout with the same floor area, including any changes you make below. North Park, South Park and the Queen Alexandra Elementary grounds are each measured over the whole area.</p>
 </div>
 
 <div class="box">
@@ -145,6 +145,7 @@ select{font:14px Inter,sans-serif;padding:5px 6px;border:1px solid var(--line);b
 <p><b>Shade trail.</b> With the trail on, play runs the chosen date from sunrise to sunset in 2 minute steps and keeps every shadow, then stops. Each spot gets darker the more of the day it spends in the shadow of a building, so the darkest areas are shaded almost all day. With the City draft or the lower option, shade that falls where an existing building already shades at that moment is grey, and shade added by the new buildings is in the tint colour, darker for more hours. Shade from site buildings that the plan would remove is not shown. China Creek South Park is outlined in teal and measured on a 2 m grid, thinned for speed. After a trace with the towers, the table gives the average hours of shade per spot in each place, split into shade that exists today and new shade, and the share of the place that gets at least 1 hour of new shade. These trail figures use the drawn ground shadows, so they are approximate on slopes. The sun-hours table uses the more exact height grid.</p>
 <p><b>China Creek North Park.</b> The model now covers the whole park, with the ground, buildings and streets around it. The park's sun numbers use a 2 m grid across the full park, thinned for speed, so they can differ slightly from the shadow study page.</p>
 <p><b>Sun slice.</b> A sliced tower is cut by a plane that rises from the chosen space toward the sun at the sun's own angle at the chosen time. Nothing under that plane can shade the space at that moment, and it usually shades it less at other times of that afternoon. The percentage is the share of the tower's height above ground that is cut away, a rough guide to lost floor area.</p>
+<p><b>Queen Alexandra Elementary (1300 East Broadway), added December 8, 2026.</b> The school grounds are the whole school parcel (City of Vancouver open data, Clark Drive to McLean Drive, Broadway to East 10th Avenue) minus its buildings, sampled every 2 m. Buildings east of McLean Drive are outside the model, so early-morning shade from them on the east edge of the grounds is not counted, the same in every scenario.</p>
 <p><b>Nearby buildings added December 8, 2026.</b> The Hive (2102 Keith Drive, an 8-storey office building beside VCC-Clark station, nearly complete) is shown in every view, with its footprint from the DIALOG development permit site plan (2018) and a height of about 35.7 m. The planned towers at 1155 East 6th Avenue, across from the station, are from the Musson Cattell Mackey site plan and sections (June 21, 2024): two 35-storey residential towers (about 117 to 118 m above the ground) and a 19-storey office tower (about 92 m) on a 3 to 6 storey podium. This is indicative massing from those drawings, not an approved design. Use the tickbox to add or remove them. When included, they count in Today and in the City draft alike, so the new shade shown is still the shade from the VCC campus towers alone. VCC-Clark station and its guideway are drawn in blue, from the City data. The sun figures quoted in our letter and shadow study were run without The Hive and the 1155 towers.</p>
 <p><b>Sources and limits.</b> Towers traced from the City's VCC Phase 2 background document (page 2), with height = storeys x 3.1 m + 4 m. Each tower's footprint follows its tower top in the City's shadow study (about 450 to 530 m²). The rest of each traced shape is modelled as a podium about 13 m high (assumed). The Centre for Clean Energy and Automotive Innovation (CCEAI, 1111 East 7th Avenue), under construction since July 2024, is added to all three views: footprint traced from the City's diagram, 8 storeys, height from VCC's development permit elevations (Stantec, 2023): about 41 m from the ground floor to the top of the building, about 42 m above the ground in this model, with a small rooftop penthouse (not modelled) a further 7 m higher. Existing buildings, ground and streets from City of Vancouver open data. Other low buildings on the site, trees and buildings finished since 2009 north of the site are not modelled. Independent estimate prepared for the China Creek Housing Co-op, December 2026. Not the applicant's or the City's study.</p>
 </div>
@@ -224,7 +225,7 @@ function sunlitFrac(D,pts,el,az){
     if(ok)lit++;}
   return lit/pts.length;
 }
-const REC=[["roof","Solar roof"],["courtyard","Courtyard"],["garden","Garden"],["park","North Park"],["south","South Park"]];
+const REC=[["roof","Solar roof"],["courtyard","Courtyard"],["garden","Garden"],["park","North Park"],["south","South Park"],["school","Queen Alexandra"]];
 function windowHours(D,a,b){const out={};for(const[k]of REC)out[k]=0;let n=0;for(let m=a;m<=b;m+=10){const s=sunAt(m);for(const[k]of REC)out[k]+=sunlitFrac(D,PTS[k],s.el,s.az);n++;}for(const[k]of REC)out[k]=out[k]/n*(b-a)/60;return out;}
 const cacheToday={},cacheDraft={},cache25={};
 /* ---------- context added December 8, 2026: The Hive, planned 1155 E 6th Ave, station, named roads ---------- */
@@ -289,7 +290,7 @@ function trDraw(c,px,py){const[R_,G_,B_]=rgbOf(SH.tint),o=trImg.data,n=TR.cnt,nn
   for(const t of(TR.scn==="plan"?draftT:TR.scn==="alt"?towers:[]))cut(towerPoly(t));
   g.restore();c.drawImage(trOut,0,0,TEX,TEX);}
 function trStats(){const W=NX*RR,H=NY*RR,n=TR.cnt,nn=TR.cntN,f=2/60;
-  return [["park","North Park"],["south","South Park"],["garden","Garden"],["courtyard","Courtyard"]].map(([k,l])=>{let se=0,sn=0,one=0,m=0;
+  return [["park","North Park"],["south","South Park"],["school","Queen Alexandra"],["garden","Garden"],["courtyard","Courtyard"]].map(([k,l])=>{let se=0,sn=0,one=0,m=0;
     for(const[x,y]of M.rec[k]){const u=Math.floor((x-RX0)/W*TS),v=Math.floor((RY0+H-y)/H*TS);if(u<0||v<0||u>=TS||v>=TS)continue;const i=v*TS+u;se+=n[i];sn+=nn[i];if(nn[i]*f>=1)one++;m++;}
     return [l,se*f/m,sn*f/m,100*one/m];});}
 function trText(){
@@ -346,7 +347,7 @@ function buildScene(){
   sunBall=new THREE.Mesh(new THREE.SphereGeometry(9,24,16),new THREE.MeshBasicMaterial({color:0xf2c94c,fog:false}));scene.add(sunBall);
   // labels for places
   addPlace("Co-op",10,122,32,"");addPlace("Garden",-20,66,28,"g");addPlace("China Creek North Park",...M.parkLabel,"g");addPlace("CCEAI (under construction)",-135,305,44,"");addPlace("VCC-Clark SkyTrain station",20,426,24,"t");addPlace("The Hive (nearly complete)",30,372,46,"");addPlace("1155 E 6th Ave towers (planned)",-125,400,131,"p",()=>CTX.planned);
-  {const r=M.outl.south.reduce((a,b)=>b.length>a.length?b:a);let x=0,y=0;for(const[a,b]of r){x+=a;y+=b;}x/=r.length;y/=r.length;addPlace("China Creek South Park",x,y,terrainZ(x,y)+8,"s");}
+  {const r=M.outl.south.reduce((a,b)=>b.length>a.length?b:a);let x=0,y=0;for(const[a,b]of r){x+=a;y+=b;}x/=r.length;y/=r.length;addPlace("China Creek South Park",x,y,terrainZ(x,y)+8,"s");}addPlace("Queen Alexandra Elementary",200,-15,terrainZ(200,-15)+10,"q");
   addPlace("Creek lid, kept open",-99,278,terrainZ(-99,278)+6,"");
   window.addEventListener("resize",resize);new ResizeObserver(resize).observe(stage);resize();
   setView("over");
@@ -426,7 +427,7 @@ function drawShadows(s){
   // outlines on top
   c.lineWidth=2.2;c.strokeStyle="#238b45";for(const p of M.outl.garden){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));c.closePath();c.stroke();}
   c.lineWidth=3;c.strokeStyle="#1c6b37";c.setLineDash([10,6]);for(const p of M.outl.park){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));c.closePath();c.stroke();}
-  c.strokeStyle="#0e7c72";c.setLineDash([4,5]);for(const p of M.outl.south){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));c.closePath();c.stroke();}
+  c.strokeStyle="#0e7c72";c.setLineDash([4,5]);for(const p of M.outl.south){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));c.closePath();c.stroke();}c.strokeStyle="#b35c00";for(const p of M.outl.school){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));c.closePath();c.stroke();}
   c.strokeStyle="#1f6fb2";c.fillStyle="rgba(31,111,178,.10)";c.setLineDash([3,4]);for(const p of M.outl.lid){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));c.closePath();c.fill();c.stroke();}
   c.setLineDash([]);c.lineWidth=2.2;
   c.strokeStyle="#08519c";c.setLineDash([6,4]);for(const p of M.outl.courtyard){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));c.closePath();c.stroke();}c.setLineDash([]);
@@ -553,7 +554,7 @@ function onMove(e){if(!drag)return;setNdc(e);ray.setFromCamera(ndc,camera);const
 function onUp(){if(!drag)return;drag=null;controls.enabled=true;layoutChanged(false);}
 
 /* ---------- load ---------- */
-Promise.all([fetch("model.json?v=20261208b",{cache:"no-cache"}).then(r=>r.json()),fetch("rasters.json?v=20261208b").then(r=>r.json())]).then(([m,r])=>{
+Promise.all([fetch("model.json?v=20261208c",{cache:"no-cache"}).then(r=>r.json()),fetch("rasters.json?v=20261208b").then(r=>r.json())]).then(([m,r])=>{
   M=m;RS=r;NX=r.NX;NY=r.NY;RX0=r.X0;RY0=r.Y0;RR=r.R;DE=dec64(r.DE);D0=dec64(r.D0);
   {const rs=M.outl.south,sp=[];let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const r of rs)for(const[x,y]of r){a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y);}
     for(let y=c+1;y<d;y+=2)for(let x=a+1;x<b;x+=2)if(rs.some(r=>inPoly(x,y,r)))sp.push([x,y,+(terrainZ(x,y)+0.5).toFixed(1)]);M.rec.south=sp;}
