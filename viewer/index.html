@@ -140,7 +140,7 @@ select{font:14px Inter,sans-serif;padding:5px 6px;border:1px solid var(--line);b
 </div></div>
 
 <div class="band notes">
-<p><b>How to read it.</b> Times are clock times (Pacific Daylight Time, Pacific Standard Time on December 21). May 1 has the same sun as August 12, and the equinox stands for March 20 and September 22. The sun numbers come from a 1 m height grid traced toward the sun every few minutes, including the slope of the ground. The 3D shadows are drawn on the ground plane of each building, so they are close but not exact on roofs and steep slopes.</p>
+<p><b>How to read it.</b> Times are clock times in Pacific Time, which B.C. has kept at UTC-7 all year since March 8, 2026. May 1 has the same sun as August 12, and the equinox stands for March 20 and September 22. The sun numbers come from a 1 m height grid traced toward the sun every few minutes, including the slope of the ground. The 3D shadows are drawn on the ground plane of each building, so they are close but not exact on roofs and steep slopes.</p>
 <p><b>Shade trail.</b> With the trail on, play runs the chosen date from sunrise to sunset in 2 minute steps and keeps every shadow, then stops. Each spot gets darker the more of the day it spends in the shadow of a building, so the darkest areas are shaded almost all day. With towers, shade that falls where an existing building already shades at that moment is grey, and shade added by the towers and their podiums is in the tint colour, darker for more hours. Shade from site buildings that the plan would remove is not shown. China Creek South Park is outlined in teal and measured on a 2 m grid, thinned for speed. After a trace with the towers, the table gives the average hours of shade per spot in each place, split into shade that exists today and new shade, and the share of the place that gets at least 1 hour of new shade. These trail figures use the drawn ground shadows, so they are approximate on slopes. The sun-hours table uses the more exact height grid.</p>
 <p><b>China Creek North Park.</b> The model now covers the whole park, with the ground, buildings and streets around it. The park's sun numbers use a 2 m grid across the full park, thinned for speed, so they can differ slightly from the shadow study page.</p>
 <p><b>Sun slice.</b> A sliced tower is cut by a plane that rises from the chosen space toward the sun at the sun's own angle at the chosen time. Nothing under that plane can shade the space at that moment, and it usually shades it less at other times of that afternoon. The percentage is the share of the tower's height above ground that is cut away, a rough guide to lost floor area.</p>
@@ -154,7 +154,7 @@ select{font:14px Inter,sans-serif;padding:5px 6px;border:1px solid var(--line);b
 <script>
 {
 const $=id=>document.getElementById(id);
-const DATES=[["jun21","June 21",2026,6,21,-7],["may1","May 1 / Aug 12",2026,5,1,-7],["eq","Equinox",2026,9,22,-7],["dec21","Dec 21",2026,12,21,-8]];
+const DATES=[["jun21","June 21",2026,6,21,-7],["may1","May 1 / Aug 12",2026,5,1,-7],["eq","Equinox",2026,9,22,-7],["dec21","Dec 21",2026,12,21,-7]];
 const st={date:"eq",t:1020,mode:"plan",sel:"T5",playing:false};
 const CX=-30,CY=110,ZR=15;
 let M,RS,DE,D0,DP,NX,NY,RX0,RY0,RR,towers=[],PTS={};
