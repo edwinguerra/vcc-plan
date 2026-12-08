@@ -237,7 +237,7 @@ function setPlanned(on){CTX.planned=on;DE=CTX.DEb.slice();D0=CTX.D0b.slice();
   if(on){const pl=M.blds.filter(b=>b.k===3);burnBlds(DE,pl);burnBlds(D0,pl);}
   derive();for(const c of[cacheToday,cacheDraft,cache25])for(const k in c)delete c[k];
   if(meshPlan)meshPlan.visible=on;trReset();const s=applySun();updateNow(s);updateHours();}
-function drawRoads(c,px,py,k){
+function drawRoads(c,px,py,k){if(!M.roads||!M.guideway)return;
   const line=(l)=>{c.beginPath();l.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));c.stroke();};
   c.lineCap="round";c.lineJoin="round";
   c.strokeStyle="#8f8a80";c.lineWidth=24*k;for(const n in M.roads)for(const l of M.roads[n])line(l);
@@ -553,7 +553,7 @@ function onMove(e){if(!drag)return;setNdc(e);ray.setFromCamera(ndc,camera);const
 function onUp(){if(!drag)return;drag=null;controls.enabled=true;layoutChanged(false);}
 
 /* ---------- load ---------- */
-Promise.all([fetch("model.json").then(r=>r.json()),fetch("rasters.json").then(r=>r.json())]).then(([m,r])=>{
+Promise.all([fetch("model.json?v=20261208b",{cache:"no-cache"}).then(r=>r.json()),fetch("rasters.json?v=20261208b").then(r=>r.json())]).then(([m,r])=>{
   M=m;RS=r;NX=r.NX;NY=r.NY;RX0=r.X0;RY0=r.Y0;RR=r.R;DE=dec64(r.DE);D0=dec64(r.D0);
   {const rs=M.outl.south,sp=[];let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const r of rs)for(const[x,y]of r){a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y);}
     for(let y=c+1;y<d;y+=2)for(let x=a+1;x<b;x+=2)if(rs.some(r=>inPoly(x,y,r)))sp.push([x,y,+(terrainZ(x,y)+0.5).toFixed(1)]);M.rec.south=sp;}
