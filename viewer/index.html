@@ -26,7 +26,7 @@ h1{font:600 clamp(24px,3vw,36px)/1.08 "Space Grotesk",Inter,sans-serif;letter-sp
 .labels span.sel{background:var(--red)}
 .labels span.place{background:none;color:#0b3d6e;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .labels span.place.g{color:#1c6b37}
-.labels span.place.s{color:#0e7c72}
+.labels span.place.s{color:#0e7c72}.labels span.place.r{color:#2b2f36;font-size:13px;letter-spacing:.04em;text-transform:uppercase}.labels span.place.t{color:#fff;background:#2a528c;padding:1px 6px;border-radius:3px;text-shadow:none}.labels span.place.p{color:#7a4a00}
 .hint{position:absolute;left:10px;bottom:10px;font-size:12px;color:#2b2d31;background:rgba(255,255,255,.85);padding:4px 8px;border-radius:4px}
 .views{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:70%}
 .views button{font:600 12px Inter,sans-serif;padding:6px 9px;border:0;border-radius:4px;background:rgba(255,255,255,.9);color:#16181c;cursor:pointer}
@@ -89,7 +89,7 @@ select{font:14px Inter,sans-serif;padding:5px 6px;border:1px solid var(--line);b
 <div class="views" id="views"><button data-v="over">Overview</button><button data-v="coop">Behind the co-op</button><button data-v="keith">Down Keith Drive</button><button data-v="bway">From Broadway, looking northeast</button><button data-v="park">From North Park</button><button data-v="top">Plan view</button><button data-v="all">Plan view, whole area</button></div>
 <div class="hint">Drag a tower to move it. Drag elsewhere to orbit, scroll or pinch to zoom.</div>
 </div>
-<div class="legend"><span><i id="shleg" style="background:#5b2c6f;opacity:.82"></i><b id="shlegt" style="font-weight:400">Shade</b></span><span><i style="background:#b9babd"></i>Proposed tower</span><span><i style="background:#d9cbb4"></i>Podium (assumed height)</span><span><i style="background:#7fb1dc"></i>Co-op</span><span><i style="background:#8cc79c"></i>Community garden</span><span><i style="background:#cfe3bf;box-shadow:inset 0 0 0 2px #1c6b37"></i>China Creek North Park</span><span><i style="background:#cfe3bf;box-shadow:inset 0 0 0 2px #0e7c72"></i>China Creek South Park</span><span><i style="background:#f2c94c"></i>Sun and its path for the day</span></div>
+<div class="legend"><span><i id="shleg" style="background:#5b2c6f;opacity:.82"></i><b id="shlegt" style="font-weight:400">Shade</b></span><span><i style="background:#b9babd"></i>Proposed tower</span><span><i style="background:#d9cbb4"></i>Podium (assumed height)</span><span><i style="background:#7fb1dc"></i>Co-op</span><span><i style="background:#8cc79c"></i>Community garden</span><span><i style="background:#cfe3bf;box-shadow:inset 0 0 0 2px #1c6b37"></i>China Creek North Park</span><span><i style="background:#cfe3bf;box-shadow:inset 0 0 0 2px #0e7c72"></i>China Creek South Park</span><span><i style="background:#c7cdd6"></i>The Hive, 2102 Keith Dr (nearly complete)</span><span><i style="background:#e9c58a"></i>1155 E 6th Ave towers (planned)</span><span><i style="background:#4a6fa5"></i>VCC-Clark SkyTrain station and line</span><span><i style="background:#fbfaf6;box-shadow:inset 0 0 0 2px #8f8a80"></i>Broadway and Clark Drive</span><span><i style="background:#f2c94c"></i>Sun and its path for the day</span></div>
 </div>
 
 <div class="side">
@@ -100,6 +100,7 @@ select{font:14px Inter,sans-serif;padding:5px 6px;border:1px solid var(--line);b
 <div class="timerow"><button class="play" id="play" aria-label="Play">&#9654;</button>
 <div><div class="clock" id="clock">17:00</div><div class="sun" id="sunread"></div></div></div>
 <input type="range" id="time" min="300" max="1290" step="5" value="1020" aria-label="Time of day">
+<label class="chk"><input type="checkbox" id="planned" checked autocomplete="off"> Include the planned 1155 E 6th Ave towers (35, 35 and 19 storeys)</label>
 <label class="chk"><input type="checkbox" id="trail" autocomplete="off"> Leave a shade trail through the day</label>
 <div id="trbox" hidden><div class="trlab" id="trlabE"></div><div class="trbar" id="trbarE"></div><div class="trticks"><span>0 h</span><span id="trt1"></span><span id="trt2"></span></div><div id="trnew"><div class="trlab">New shade from the towers</div><div class="trbar" id="trbarN"></div><div class="trticks"><span>0 h</span><span id="trn1"></span><span id="trn2"></span></div></div><label class="trex" id="trexrow"><input type="checkbox" id="trex" checked autocomplete="off"> Show existing shade in grey</label><p class="sun" id="trtxt" style="margin:6px 0 0"></p><table id="trstats" hidden style="margin-top:6px"></table></div>
 </div>
@@ -143,6 +144,7 @@ select{font:14px Inter,sans-serif;padding:5px 6px;border:1px solid var(--line);b
 <p><b>Shade trail.</b> With the trail on, play runs the chosen date from sunrise to sunset in 2 minute steps and keeps every shadow, then stops. Each spot gets darker the more of the day it spends in the shadow of a building, so the darkest areas are shaded almost all day. With towers, shade that falls where an existing building already shades at that moment is grey, and shade added by the towers and their podiums is in the tint colour, darker for more hours. Shade from site buildings that the plan would remove is not shown. China Creek South Park is outlined in teal and measured on a 2 m grid, thinned for speed. After a trace with the towers, the table gives the average hours of shade per spot in each place, split into shade that exists today and new shade, and the share of the place that gets at least 1 hour of new shade. These trail figures use the drawn ground shadows, so they are approximate on slopes. The sun-hours table uses the more exact height grid.</p>
 <p><b>China Creek North Park.</b> The model now covers the whole park, with the ground, buildings and streets around it. The park's sun numbers use a 2 m grid across the full park, thinned for speed, so they can differ slightly from the shadow study page.</p>
 <p><b>Sun slice.</b> A sliced tower is cut by a plane that rises from the chosen space toward the sun at the sun's own angle at the chosen time. Nothing under that plane can shade the space at that moment, and it usually shades it less at other times of that afternoon. The percentage is the share of the tower's height above ground that is cut away, a rough guide to lost floor area.</p>
+<p><b>Nearby buildings added December 8, 2026.</b> The Hive (2102 Keith Drive, an 8-storey office building beside VCC-Clark station, nearly complete) is shown in every view, with its footprint from the DIALOG development permit site plan (2018) and a height of about 35.7 m. The planned towers at 1155 East 6th Avenue, across from the station, are from the Musson Cattell Mackey site plan and sections (June 21, 2024): two 35-storey residential towers (about 117 to 118 m above the ground) and a 19-storey office tower (about 92 m) on a 3 to 6 storey podium. This is indicative massing from those drawings, not an approved design. Use the tickbox to add or remove them. When included, they count in Today and in the City draft alike, so the new shade shown is still the shade from the VCC campus towers alone. VCC-Clark station and its guideway are drawn in blue, from the City data. The sun figures quoted in our letter and shadow study were run without The Hive and the 1155 towers.</p>
 <p><b>Sources and limits.</b> Towers traced from the City's VCC Phase 2 background document (page 2), with height = storeys x 3.1 m + 4 m. Each tower is its tower top in the City's own shadow study, enlarged slightly so that towers and podiums together total about 1.3 million sq ft, the City's figure. The rest of each traced shape is modelled as a podium about 13 m high (assumed). The Centre for Clean Energy and Automotive Innovation (CCEAI, 1111 East 7th Avenue), under construction since July 2024, is added to both views: footprint traced from the City's diagram, 8 storeys, height from VCC's development permit elevations (Stantec, 2023): about 41 m from the ground floor to the top of the building, about 42 m above the ground in this model, with a small rooftop penthouse (not modelled) a further 7 m higher. Existing buildings, ground and streets from City of Vancouver open data. Other low buildings on the site, trees and buildings finished since 2009 north of the site are not modelled. Independent estimate prepared for the China Creek Housing Co-op, December 2026. Not the applicant's or the City's study.</p>
 </div>
 
@@ -224,6 +226,33 @@ function sunlitFrac(D,pts,el,az){
 const REC=[["roof","Solar roof"],["courtyard","Courtyard"],["garden","Garden"],["park","North Park"],["south","South Park"]];
 function windowHours(D,a,b){const out={};for(const[k]of REC)out[k]=0;let n=0;for(let m=a;m<=b;m+=10){const s=sunAt(m);for(const[k]of REC)out[k]+=sunlitFrac(D,PTS[k],s.el,s.az);n++;}for(const[k]of REC)out[k]=out[k]/n*(b-a)/60;return out;}
 const cacheToday={},cacheDraft={},cache25={};
+/* ---------- context added December 8, 2026: The Hive, planned 1155 E 6th Ave, station, named roads ---------- */
+const CTX={planned:true,DEb:null,D0b:null};let derive=()=>{},meshHive,meshStn,meshPlan;
+function burnBlds(D,list){for(const b of list){const p=b.p;let a=1e9,bb=-1e9,c=1e9,d=-1e9;for(const[x,y]of p){a=Math.min(a,x);bb=Math.max(bb,x);c=Math.min(c,y);d=Math.max(d,y);}
+  for(let j=Math.max(0,Math.floor((c-RY0)/RR));j<=Math.min(NY-1,Math.floor((d-RY0)/RR));j++)for(let i=Math.max(0,Math.floor((a-RX0)/RR));i<=Math.min(NX-1,Math.floor((bb-RX0)/RR));i++){const x=RX0+(i+.5)*RR,y=RY0+(j+.5)*RR;if(inPoly(x,y,p)&&D[j*NX+i]<b.t)D[j*NX+i]=b.t;}}}
+CTX.base=function(){const hv=M.blds.filter(b=>b.x==="hive");burnBlds(DE,hv);burnBlds(D0,hv);CTX.DEb=DE.slice();CTX.D0b=D0.slice();
+  if(CTX.planned){const pl=M.blds.filter(b=>b.k===3);burnBlds(DE,pl);burnBlds(D0,pl);}};
+function setPlanned(on){CTX.planned=on;DE=CTX.DEb.slice();D0=CTX.D0b.slice();
+  if(on){const pl=M.blds.filter(b=>b.k===3);burnBlds(DE,pl);burnBlds(D0,pl);}
+  derive();for(const c of[cacheToday,cacheDraft,cache25])for(const k in c)delete c[k];
+  if(meshPlan)meshPlan.visible=on;trReset();const s=applySun();updateNow(s);updateHours();}
+function drawRoads(c,px,py,k){
+  const line=(l)=>{c.beginPath();l.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));c.stroke();};
+  c.lineCap="round";c.lineJoin="round";
+  c.strokeStyle="#8f8a80";c.lineWidth=24*k;for(const n in M.roads)for(const l of M.roads[n])line(l);
+  c.strokeStyle="#fbfaf6";c.lineWidth=20*k;for(const n in M.roads)for(const l of M.roads[n])line(l);
+  c.strokeStyle="#d9b44a";c.lineWidth=0.9*k;c.setLineDash([5*k,4*k]);for(const n in M.roads)for(const l of M.roads[n])line(l);c.setLineDash([]);
+  c.strokeStyle="rgba(42,82,140,.85)";c.lineWidth=5*k;line(M.guideway);
+  c.strokeStyle="#fbfaf6";c.lineWidth=1.2*k;c.setLineDash([6*k,6*k]);line(M.guideway);c.setLineDash([]);
+  const txt=(t,x,y,rot,size,col)=>{c.save();c.translate(px(x),py(y));c.rotate(rot);c.font=`700 ${size*k}px Inter,Arial,sans-serif`;c.textAlign="center";c.textBaseline="middle";
+    c.lineWidth=3*k;c.strokeStyle="rgba(255,255,255,.95)";c.strokeText(t,0,0);c.fillStyle=col;c.fillText(t,0,0);c.restore();};
+  const R="#3b3f46",S="#5d636b";
+  txt("BROADWAY",-420,49,0,11,R);txt("BROADWAY",185,41,0,11,R);txt("BROADWAY",-250,48,0,11,R);txt("BROADWAY",50,44,0,9,R);
+  txt("CLARK DRIVE",106,-160,-Math.PI/2,11,R);txt("CLARK DRIVE",113,300,-Math.PI/2,11,R);txt("CLARK DRIVE",112,90,-Math.PI/2,11,R);
+  txt("KEITH DRIVE",-32,-150,-Math.PI/2,7,S);txt("KEITH DRIVE",-28,428,-Math.PI/2,6,S);
+  txt("E 6TH AVE",70,353,0,7,S);txt("E 7TH AVE",25,248,0,7,S);txt("GLEN DRIVE",-172,-100,-Math.PI/2,7,S);
+  txt("SKYTRAIN",-130,460,Math.atan2(51,178),6,"#2a528c");}
+
 
 /* ---------- three.js scene ---------- */
 const SH={solid:true,tint:"#5b2c6f"};let shadeCanvas,shadeCtx;
@@ -255,7 +284,7 @@ function trDraw(c,px,py){const[R_,G_,B_]=rgbOf(SH.tint),o=trImg.data,n=TR.cnt,nn
   trOutCtx.putImageData(trImg,0,0);
   const g=trOutCtx,k2=TS/TEX,cut=p=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(px(x)*k2,py(y)*k2):g.moveTo(px(x)*k2,py(y)*k2));g.closePath();g.fill();};
   g.save();g.globalCompositeOperation="destination-out";g.fillStyle="#000";
-  for(const b of M.blds){if(TR.plan&&b.k===1)continue;if(!TR.plan&&b.k===2)continue;cut(b.p);}
+  for(const b of M.blds){if(b.k===3&&!CTX.planned)continue;if(TR.plan&&b.k===1)continue;if(!TR.plan&&b.k===2)continue;cut(b.p);}
   if(TR.plan)for(const t of towers)cut(towerPoly(t));
   g.restore();c.drawImage(trOut,0,0,TEX,TEX);}
 function trStats(){const W=NX*RR,H=NY*RR,n=TR.cnt,nn=TR.cntN,f=2/60;
@@ -307,14 +336,15 @@ function buildScene(){
       eg.dispose();ng.dispose();}
     const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(P,3));geo.setAttribute("normal",new THREE.Float32BufferAttribute(N,3));geo.setAttribute("uv",new THREE.Float32BufferAttribute(U,2));
     const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:shadowTex,color}));scene.add(m);return m;}
-  meshShared=merged(M.blds.filter(b=>b.k===0&&!b.c),0xe9e4da);
+  meshShared=merged(M.blds.filter(b=>b.k===0&&!b.c&&!b.x),0xe9e4da);
   meshToday=merged(M.blds.filter(b=>b.k===1),0xe9e4da);
   meshCoop=merged(M.blds.filter(b=>b.c),0x9cc5ea);
   meshPod=merged(M.blds.filter(b=>b.k===2),0xd9cbb4);
+  meshHive=merged(M.blds.filter(b=>b.x==="hive"),0xc7cdd6);meshStn=merged(M.blds.filter(b=>b.x==="stn"),0x4a6fa5);meshPlan=merged(M.blds.filter(b=>b.k===3),0xe9c58a);meshPlan.visible=CTX.planned;
   // sun marker
   sunBall=new THREE.Mesh(new THREE.SphereGeometry(9,24,16),new THREE.MeshBasicMaterial({color:0xf2c94c,fog:false}));scene.add(sunBall);
   // labels for places
-  addPlace("Co-op",10,122,32,"");addPlace("Garden",-20,66,28,"g");addPlace("China Creek North Park",...M.parkLabel,"g");addPlace("CCEAI (under construction)",-135,305,44,"");
+  addPlace("Co-op",10,122,32,"");addPlace("Garden",-20,66,28,"g");addPlace("China Creek North Park",...M.parkLabel,"g");addPlace("CCEAI (under construction)",-135,305,44,"");addPlace("VCC-Clark SkyTrain station",20,426,24,"t");addPlace("The Hive (nearly complete)",30,372,46,"");addPlace("1155 E 6th Ave towers (planned)",-125,400,131,"p",()=>CTX.planned);
   {const r=M.outl.south.reduce((a,b)=>b.length>a.length?b:a);let x=0,y=0;for(const[a,b]of r){x+=a;y+=b;}x/=r.length;y/=r.length;addPlace("China Creek South Park",x,y,terrainZ(x,y)+8,"s");}
   window.addEventListener("resize",resize);new ResizeObserver(resize).observe(stage);resize();
   setView("over");
@@ -361,14 +391,14 @@ function drawShadows(s){
   const px=x=>(x-RX0)*k,py=y=>(RY0+H-y)*kk;
   c.globalAlpha=1;c.fillStyle="#efebe3";c.fillRect(0,0,TEX,TEX);
   c.fillStyle="#cfe3bf";for(const p of M.parks){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));c.fill();}
-  c.strokeStyle="#ffffff";c.lineWidth=12*k;c.lineCap="butt";for(const l of M.streets){c.beginPath();l.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));c.stroke();}
+  c.strokeStyle="#ffffff";c.lineWidth=12*k;c.lineCap="butt";for(const l of M.streets){c.beginPath();l.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));c.stroke();}drawRoads(c,px,py,k);c.lineCap="butt";
   c.fillStyle="#bfe0c8";for(const p of M.outl.garden){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));c.closePath();c.fill();}
   c.fillStyle="#d7e6f3";for(const p of M.outl.courtyard){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));c.closePath();c.fill();}
   if(s.el>0.5){
     const tn=Math.tan(s.el*Math.PI/180),ux=-Math.sin(s.az*Math.PI/180)/tn,uy=-Math.cos(s.az*Math.PI/180)/tn;
     const sx=Math.sin(s.az*Math.PI/180),sy=Math.cos(s.az*Math.PI/180);
     const build=plan=>{const L=[];
-      for(const b of M.blds){if(plan&&b.k===1)continue;if(!plan&&b.k===2)continue;const q=ccw(b.p),h=b.t-b.b;if(h/tn<0.3)continue;const r=q.map(([x,y])=>[x,y,h]);L.push({foot:q,ring:r,parts:[r]});}
+      for(const b of M.blds){if(b.k===3&&!CTX.planned)continue;if(plan&&b.k===1)continue;if(!plan&&b.k===2)continue;const q=ccw(b.p),h=b.t-b.b;if(h/tn<0.3)continue;const r=q.map(([x,y])=>[x,y,h]);L.push({foot:q,ring:r,parts:[r]});}
       if(plan)for(const t of towers){const sh=towerShape(t),rel=v=>[v[0],v[1],v[2]-sh.base];L.push({foot:ccw(towerPoly(t)),ring:sh.ring.map(rel),parts:sh.parts.map(pp=>pp.map(rel))});}
       return L;};
     let casters=build(st.mode==="plan");
@@ -451,7 +481,7 @@ function sliceStoreys(t){const sh=towerShape(t);if(!sh.pl)return null;const zs=s
 
 /* ---------- labels ---------- */
 const places=[];
-function addPlace(t,x,y,z,cls){const s=document.createElement("span");s.className="place "+cls;s.textContent=t;$("labels").appendChild(s);places.push([s,x,y,z]);}
+function addPlace(t,x,y,z,cls,f){const s=document.createElement("span");s.className="place "+cls;s.textContent=t;$("labels").appendChild(s);places.push([s,x,y,z,f]);}
 const tlab={};
 function placeLabels(){
   const s=$("stage"),w=s.clientWidth,h=s.clientHeight;
@@ -460,7 +490,7 @@ function placeLabels(){
     el.textContent=`${t.name} · ${t.storeys}${t.slice.on?" sliced":""}`;el.className=t.name===st.sel?"sel":"";
     if(st.mode!=="plan"){el.style.display="none";continue;}
     put(el,wx(t.cx+t.dx,t.cy+t.dy,Math.max(...towerShape(t).ring.map(v=>v[2]))+4));}
-  for(const[el,x,y,z]of places)put(el,wx(x,y,z));
+  for(const[el,x,y,z,f]of places){if(f&&!f()){el.style.display="none";continue;}put(el,wx(x,y,z));}
 }
 
 /* ---------- UI ---------- */
@@ -499,6 +529,7 @@ $("cap25").addEventListener("click",()=>{for(const t of towers)t.storeys=Math.mi
 $("tresetall").addEventListener("click",()=>{for(const t of towers){Object.assign(t,{dx:0,dy:0,rot:0,storeys:t.orig});t.slice.on=false;}layoutChanged(true);});
 function setPlayBtn(){$("play").innerHTML=st.playing?"&#10074;&#10074;":"&#9654;";$("play").setAttribute("aria-label",st.playing?"Pause":"Play");}
 $("play").addEventListener("click",()=>{st.playing=!st.playing;if(st.playing&&TR.on&&!TR.run)trStart();setPlayBtn();});
+$("planned").addEventListener("change",e=>setPlanned(e.target.checked));
 $("trex").addEventListener("change",e=>{TR.showEx=e.target.checked;applySun();});
 $("trail").addEventListener("change",e=>{TR.on=e.target.checked;trClear();trRange();if(TR.on&&st.playing)trStart();else{if(TR.on){st.playing=false;setPlayBtn();}const s=applySun();updateNow(s);}});
 
@@ -523,8 +554,8 @@ Promise.all([fetch("model.json").then(r=>r.json()),fetch("rasters.json").then(r=
   for(const[k]of REC)PTS[k]=M.rec[k].filter((_,i)=>i%(k==="park"?10:k==="south"?5:3)===0);
   towers=M.towers.map(t=>{let cx=0,cy=0;for(const[x,y]of t.p){cx+=x;cy+=y;}cx/=t.p.length;cy/=t.p.length;return {name:t.name,storeys:t.storeys,orig:t.storeys,cx,cy,dx:0,dy:0,rot:0,slice:{on:false,target:"roof",date:"eq",t:960},rel:t.p.map(([x,y])=>[x-cx,y-cy])};});
   ROOFZ=Math.max(...M.blds.filter(b=>b.c).map(b=>b.t));
-  DRAFT=D0.slice();burnTowers(DRAFT,towers);DRAFT25=D0.slice();burnTowers(DRAFT25,towers.map(t=>({...t,storeys:Math.min(t.orig,25),slice:{on:false}})));rebuildDP();
-  $("trail").checked=false;$("trex").checked=true;buildScene();$("status").remove();meshToday.visible=st.mode==="today";meshPod.visible=st.mode==="plan";
+  CTX.base();derive=()=>{const T0=towers.map(t=>({...t,dx:0,dy:0,rot:0,storeys:t.orig,slice:{on:false}}));DRAFT=D0.slice();burnTowers(DRAFT,T0);DRAFT25=D0.slice();burnTowers(DRAFT25,T0.map(t=>({...t,storeys:Math.min(t.orig,25)})));rebuildDP();};derive();
+  $("trail").checked=false;$("trex").checked=true;$("planned").checked=CTX.planned;buildScene();$("status").remove();meshToday.visible=st.mode==="today";meshPod.visible=st.mode==="plan";
   refreshTowers();drawPath();const s=applySun();updateNow(s);updateHours();syncButtons();
   renderer.domElement.addEventListener("pointerdown",onDown);renderer.domElement.addEventListener("pointermove",onMove);renderer.domElement.addEventListener("pointerup",onUp);renderer.domElement.addEventListener("pointercancel",onUp);
   let frame=0;
