@@ -87,7 +87,7 @@ select{font:14px Inter,sans-serif;padding:5px 6px;border:1px solid var(--line);b
 <div id="status">Loading the site model...</div>
 <div class="labels" id="labels"></div>
 <div class="views" id="views"><button data-v="over">Overview</button><button data-v="coop">Behind the co-op</button><button data-v="keith">Down Keith Drive</button><button data-v="bway">From Broadway, looking northeast</button><button data-v="park">From North Park</button><button data-v="top">Plan view</button><button data-v="all">Plan view, whole area</button></div>
-<div class="hint">Drag a tower to move it. Drag elsewhere to orbit, scroll or pinch to zoom.</div>
+<div class="hint">Drag a tower or its podium to move them together. Drag elsewhere to orbit, scroll or pinch to zoom.</div>
 </div>
 <div class="legend"><span><i id="shleg" style="background:#5b2c6f;opacity:.82"></i><b id="shlegt" style="font-weight:400">Shade</b></span><span><i style="background:#b9babd"></i>Proposed tower</span><span><i style="background:#d9cbb4"></i>Podium (assumed height)</span><span><i style="background:#7fb1dc"></i>Co-op</span><span><i style="background:#8cc79c"></i>Community garden</span><span><i style="background:#cfe3bf;box-shadow:inset 0 0 0 2px #1c6b37"></i>China Creek North Park</span><span><i style="background:#cfe3bf;box-shadow:inset 0 0 0 2px #0e7c72"></i>China Creek South Park</span><span><i style="background:#c7cdd6"></i>The Hive, 2102 Keith Dr (nearly complete)</span><span><i style="background:#e9c58a"></i>1155 E 6th Ave towers (planned)</span><span><i style="background:#4a6fa5"></i>VCC-Clark SkyTrain station and line</span><span><i style="background:#fbfaf6;box-shadow:inset 0 0 0 2px #8f8a80"></i>Broadway and Clark Drive</span><span><i style="background:#f2c94c"></i>Sun and its path for the day</span></div>
 </div>
@@ -214,7 +214,7 @@ function burnTowers(D,list){
   for(const t of list){const p=towerPoly(t),sh=towerShape(t),top=sh.H;let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const[x,y]of p){a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y);}
     for(let j=Math.max(0,Math.floor((c-RY0)/RR));j<=Math.min(NY-1,Math.floor((d-RY0)/RR));j++)for(let i=Math.max(0,Math.floor((a-RX0)/RR));i<=Math.min(NX-1,Math.floor((b-RX0)/RR));i++){const x=RX0+(i+.5)*RR,y=RY0+(j+.5)*RR;if(inPoly(x,y,p)){const z=sh.pl?sh.zAt(x,y):top;if(D[j*NX+i]<z)D[j*NX+i]=z;}}}
 }
-function rebuildDP(){DP=D0.slice();burnTowers(DP,towers);}
+function rebuildDP(){DP=D0np.slice();for(const b of M.blds)if(b.k===2)burnBlds(DP,[{p:podPoly(b),t:b.t+podDz(b)}]);burnTowers(DP,towers);}
 function sunlitFrac(D,pts,el,az){
   if(el<=1)return 0;const u=Math.sin(az*Math.PI/180),v=Math.cos(az*Math.PI/180),tn=Math.tan(el*Math.PI/180);
   let lit=0;
@@ -226,6 +226,23 @@ function sunlitFrac(D,pts,el,az){
 const REC=[["roof","Solar roof"],["courtyard","Courtyard"],["garden","Garden"],["park","North Park"],["south","South Park"]];
 function windowHours(D,a,b){const out={};for(const[k]of REC)out[k]=0;let n=0;for(let m=a;m<=b;m+=10){const s=sunAt(m);for(const[k]of REC)out[k]+=sunlitFrac(D,PTS[k],s.el,s.az);n++;}for(const[k]of REC)out[k]=out[k]/n*(b-a)/60;return out;}
 const cacheToday={},cacheDraft={},cache25={};
+/* ---------- podiums travel with their tower (December 8, 2026) ---------- */
+let D0np;
+function podPoly(b){const t=b.tw,c=Math.cos(t.rot*Math.PI/180),s=Math.sin(t.rot*Math.PI/180);return b.rel.map(([x,y])=>[t.cx+t.dx+x*c-y*s,t.cy+t.dy+x*s+y*c]);}
+const podDz=b=>towerBase(b.tw)-b.tw.base0;
+function clearPods(D){const o=D.slice();for(const b of M.blds)if(b.k===2){const q=b.p;let a=1e9,bb=-1e9,c=1e9,d=-1e9;for(const[x,y]of q){a=Math.min(a,x);bb=Math.max(bb,x);c=Math.min(c,y);d=Math.max(d,y);}
+  for(let j=Math.max(0,Math.floor((c-RY0)/RR));j<=Math.min(NY-1,Math.floor((d-RY0)/RR));j++)for(let i=Math.max(0,Math.floor((a-RX0)/RR));i<=Math.min(NX-1,Math.floor((bb-RX0)/RR));i++){const x=RX0+(i+.5)*RR,y=RY0+(j+.5)*RR;if(inPoly(x,y,q))o[j*NX+i]=terrainZ(x,y);}}
+  return o;}
+function podMesh(t){const P=[],N=[],U=[],W=NX*RR,H=NY*RR;
+  for(const b of M.blds){if(b.k!==2||b.tw!==t)continue;const dz=podDz(b);
+    const sh=new THREE.Shape(podPoly(b).map(([x,y])=>new THREE.Vector2(x-CX,y-CY)));
+    const eg=new THREE.ExtrudeGeometry(sh,{depth:Math.max(1,b.t-b.b),bevelEnabled:false});eg.rotateX(-Math.PI/2);eg.translate(0,b.b+dz-ZR,0);
+    const ng=eg.index?eg.toNonIndexed():eg,p=ng.attributes.position.array,n=ng.attributes.normal.array;
+    for(let k=0;k<p.length;k+=3){P.push(p[k],p[k+1],p[k+2]);N.push(n[k],n[k+1],n[k+2]);if(Math.abs(n[k+1])>0.5)U.push((p[k]+CX-RX0)/W,(-p[k+2]+CY-RY0)/H);else U.push(...WUV);}
+    eg.dispose();if(ng!==eg)ng.dispose();}
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setAttribute("normal",new THREE.Float32BufferAttribute(N,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(U,2));
+  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:shadowTex,color:0xd9cbb4}));m.userData.name=t.name;return m;}
+
 /* ---------- context added December 8, 2026: The Hive, planned 1155 E 6th Ave, station, named roads ---------- */
 const CTX={planned:true,DEb:null,D0b:null};let derive=()=>{},meshHive,meshStn,meshPlan;
 function burnBlds(D,list){for(const b of list){const p=b.p;let a=1e9,bb=-1e9,c=1e9,d=-1e9;for(const[x,y]of p){a=Math.min(a,x);bb=Math.max(bb,x);c=Math.min(c,y);d=Math.max(d,y);}
@@ -284,7 +301,7 @@ function trDraw(c,px,py){const[R_,G_,B_]=rgbOf(SH.tint),o=trImg.data,n=TR.cnt,nn
   trOutCtx.putImageData(trImg,0,0);
   const g=trOutCtx,k2=TS/TEX,cut=p=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(px(x)*k2,py(y)*k2):g.moveTo(px(x)*k2,py(y)*k2));g.closePath();g.fill();};
   g.save();g.globalCompositeOperation="destination-out";g.fillStyle="#000";
-  for(const b of M.blds){if(b.k===3&&!CTX.planned)continue;if(TR.plan&&b.k===1)continue;if(!TR.plan&&b.k===2)continue;cut(b.p);}
+  for(const b of M.blds){if(b.k===3&&!CTX.planned)continue;if(TR.plan&&b.k===1)continue;if(!TR.plan&&b.k===2)continue;cut(b.k===2?podPoly(b):b.p);}
   if(TR.plan)for(const t of towers)cut(towerPoly(t));
   g.restore();c.drawImage(trOut,0,0,TEX,TEX);}
 function trStats(){const W=NX*RR,H=NY*RR,n=TR.cnt,nn=TR.cntN,f=2/60;
@@ -339,7 +356,7 @@ function buildScene(){
   meshShared=merged(M.blds.filter(b=>b.k===0&&!b.c&&!b.x),0xe9e4da);
   meshToday=merged(M.blds.filter(b=>b.k===1),0xe9e4da);
   meshCoop=merged(M.blds.filter(b=>b.c),0x9cc5ea);
-  meshPod=merged(M.blds.filter(b=>b.k===2),0xd9cbb4);
+  meshPod=merged(M.blds.filter(b=>b.k===2&&!b.tw),0xd9cbb4);
   meshHive=merged(M.blds.filter(b=>b.x==="hive"),0xc7cdd6);meshStn=merged(M.blds.filter(b=>b.x==="stn"),0x4a6fa5);meshPlan=merged(M.blds.filter(b=>b.k===3),0xe9c58a);meshPlan.visible=CTX.planned;
   // sun marker
   sunBall=new THREE.Mesh(new THREE.SphereGeometry(9,24,16),new THREE.MeshBasicMaterial({color:0xf2c94c,fog:false}));scene.add(sunBall);
@@ -369,7 +386,7 @@ $("views").addEventListener("click",e=>{const b=e.target.closest("button");if(b)
 
 /* ---------- towers ---------- */
 function makeTowerMesh(t){
-  if(towerMeshes[t.name]){scene.remove(towerMeshes[t.name]);towerMeshes[t.name].geometry.dispose();}
+  if(towerMeshes[t.name]){scene.remove(towerMeshes[t.name]);towerMeshes[t.name].geometry.dispose();for(const ch of towerMeshes[t.name].children)ch.geometry.dispose();}
   const sh=towerShape(t),W=NX*RR,H=NY*RR,P=[],U=[];
   const V=(x,y,z,roof)=>{P.push(x-CX,z-ZR,-(y-CY));if(roof)U.push((x-RX0)/W,(y-RY0)/H);else U.push(...WUV);};
   const r=sh.ring;
@@ -381,7 +398,7 @@ function makeTowerMesh(t){
       for(const q of[part[i],part[j],part[k]])V(q[0],q[1],q[2],1);}}
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(U,2));g.computeVertexNormals();
   const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:shadowTex,color:t.name===st.sel?0xe7b3ab:0xc9cacd}));
-  m.userData.name=t.name;m.visible=st.mode==="plan";scene.add(m);towerMeshes[t.name]=m;
+  m.userData.name=t.name;m.add(podMesh(t));m.visible=st.mode==="plan";scene.add(m);towerMeshes[t.name]=m;
 }
 function refreshTowers(){for(const t of towers)makeTowerMesh(t);}
 
@@ -398,7 +415,7 @@ function drawShadows(s){
     const tn=Math.tan(s.el*Math.PI/180),ux=-Math.sin(s.az*Math.PI/180)/tn,uy=-Math.cos(s.az*Math.PI/180)/tn;
     const sx=Math.sin(s.az*Math.PI/180),sy=Math.cos(s.az*Math.PI/180);
     const build=plan=>{const L=[];
-      for(const b of M.blds){if(b.k===3&&!CTX.planned)continue;if(plan&&b.k===1)continue;if(!plan&&b.k===2)continue;const q=ccw(b.p),h=b.t-b.b;if(h/tn<0.3)continue;const r=q.map(([x,y])=>[x,y,h]);L.push({foot:q,ring:r,parts:[r]});}
+      for(const b of M.blds){if(b.k===3&&!CTX.planned)continue;if(plan&&b.k===1)continue;if(!plan&&b.k===2)continue;const q=ccw(b.k===2?podPoly(b):b.p),h=b.t-b.b;if(h/tn<0.3)continue;const r=q.map(([x,y])=>[x,y,h]);L.push({foot:q,ring:r,parts:[r]});}
       if(plan)for(const t of towers){const sh=towerShape(t),rel=v=>[v[0],v[1],v[2]-sh.base];L.push({foot:ccw(towerPoly(t)),ring:sh.ring.map(rel),parts:sh.parts.map(pp=>pp.map(rel))});}
       return L;};
     let casters=build(st.mode==="plan");
@@ -537,7 +554,7 @@ $("trail").addEventListener("change",e=>{TR.on=e.target.checked;trClear();trRang
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let drag=null;
 function setNdc(e){const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);}
 function onDown(e){if(st.mode!=="plan")return;setNdc(e);ray.setFromCamera(ndc,camera);
-  const hits=ray.intersectObjects(Object.values(towerMeshes));if(!hits.length)return;
+  const hits=ray.intersectObjects(Object.values(towerMeshes),true);if(!hits.length)return;
   const name=hits[0].object.userData.name,t=towers.find(x=>x.name===name);st.sel=name;refreshTowers();
   const plane=new THREE.Plane(new THREE.Vector3(0,1,0),-(towerBase(t)-ZR));const p=new THREE.Vector3();ray.ray.intersectPlane(plane,p);
   drag={t,plane,x0:p.x,z0:p.z,dx0:t.dx,dy0:t.dy};controls.enabled=false;renderer.domElement.setPointerCapture(e.pointerId);e.preventDefault();syncButtons();}
@@ -553,8 +570,9 @@ Promise.all([fetch("model.json?v=20261208b",{cache:"no-cache"}).then(r=>r.json()
     for(let y=c+1;y<d;y+=2)for(let x=a+1;x<b;x+=2)if(rs.some(r=>inPoly(x,y,r)))sp.push([x,y,+(terrainZ(x,y)+0.5).toFixed(1)]);M.rec.south=sp;}
   for(const[k]of REC)PTS[k]=M.rec[k].filter((_,i)=>i%(k==="park"?10:k==="south"?5:3)===0);
   towers=M.towers.map(t=>{let cx=0,cy=0;for(const[x,y]of t.p){cx+=x;cy+=y;}cx/=t.p.length;cy/=t.p.length;return {name:t.name,storeys:t.storeys,orig:t.storeys,cx,cy,dx:0,dy:0,rot:0,slice:{on:false,target:"roof",date:"eq",t:960},rel:t.p.map(([x,y])=>[x-cx,y-cy])};});
+  for(const t of towers)t.base0=towerBase(t);for(const b of M.blds)if(b.k===2){let cx=0,cy=0;for(const[x,y]of b.p){cx+=x;cy+=y;}cx/=b.p.length;cy/=b.p.length;const t=towers.reduce((a,u)=>Math.hypot(u.cx-cx,u.cy-cy)<Math.hypot(a.cx-cx,a.cy-cy)?u:a);b.tw=t;b.rel=b.p.map(([x,y])=>[x-t.cx,y-t.cy]);}
   ROOFZ=Math.max(...M.blds.filter(b=>b.c).map(b=>b.t));
-  CTX.base();derive=()=>{const T0=towers.map(t=>({...t,dx:0,dy:0,rot:0,storeys:t.orig,slice:{on:false}}));DRAFT=D0.slice();burnTowers(DRAFT,T0);DRAFT25=D0.slice();burnTowers(DRAFT25,T0.map(t=>({...t,storeys:Math.min(t.orig,25)})));rebuildDP();};derive();
+  CTX.base();derive=()=>{const T0=towers.map(t=>({...t,dx:0,dy:0,rot:0,storeys:t.orig,slice:{on:false}}));DRAFT=D0.slice();burnTowers(DRAFT,T0);DRAFT25=D0.slice();burnTowers(DRAFT25,T0.map(t=>({...t,storeys:Math.min(t.orig,25)})));D0np=clearPods(D0);rebuildDP();};derive();
   $("trail").checked=false;$("trex").checked=true;$("planned").checked=CTX.planned;buildScene();$("status").remove();meshToday.visible=st.mode==="today";meshPod.visible=st.mode==="plan";
   refreshTowers();drawPath();const s=applySun();updateNow(s);updateHours();syncButtons();
   renderer.domElement.addEventListener("pointerdown",onDown);renderer.domElement.addEventListener("pointermove",onMove);renderer.domElement.addEventListener("pointerup",onUp);renderer.domElement.addEventListener("pointercancel",onUp);
