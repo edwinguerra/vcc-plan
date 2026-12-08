@@ -96,6 +96,64 @@ ul{padding-left:1.2em;margin:8px 0}li{margin:4px 0;max-width:75ch}
 <tbody><tr><td>June 21</td><td>Weekday 15:30 to 18:00</td><td>2.4</td><td>1.0</td><td class='loss'>-57%</td><td>1.3</td><td>0.5</td><td class='loss'>-62%</td><td>2.5</td><td>1.0</td><td class='loss'>-58%</td></tr><tr><td>June 21</td><td>Weekend 10:00 to 16:00</td><td>5.8</td><td>5.4</td><td class='loss'>-7%</td><td>3.2</td><td>2.8</td><td class='loss'>-11%</td><td>6.0</td><td>5.5</td><td class='loss'>-8%</td></tr><tr><td>May 1 / Aug 12</td><td>Weekday 15:30 to 18:00</td><td>2.4</td><td>0.8</td><td class='loss'>-66%</td><td>1.3</td><td>0.4</td><td class='loss'>-65%</td><td>2.5</td><td>1.1</td><td class='loss'>-55%</td></tr><tr><td>May 1 / Aug 12</td><td>Weekend 10:00 to 16:00</td><td>5.8</td><td>5.0</td><td class='loss'>-12%</td><td>2.9</td><td>2.5</td><td class='loss'>-11%</td><td>5.9</td><td>5.5</td><td class='loss'>-6%</td></tr><tr><td>Equinox</td><td>Weekday 15:30 to 18:00</td><td>2.4</td><td>0.9</td><td class='loss'>-61%</td><td>1.1</td><td>0.4</td><td class='loss'>-65%</td><td>2.5</td><td>1.3</td><td class='loss'>-48%</td></tr><tr><td>Equinox</td><td>Weekend 10:00 to 16:00</td><td>5.6</td><td>5.2</td><td class='loss'>-6%</td><td>2.6</td><td>2.4</td><td class='loss'>-7%</td><td>5.7</td><td>5.5</td><td class='loss'>-4%</td></tr><tr><td>Dec 21</td><td>Weekday 15:30 to 18:00</td><td>0.5</td><td>0.3</td><td class='loss'>-44%</td><td>0.0</td><td>0.0</td><td class='loss'>n/a</td><td>0.0</td><td>0.0</td><td class='loss'>n/a</td></tr><tr><td>Dec 21</td><td>Weekend 10:00 to 16:00</td><td>5.4</td><td>5.0</td><td class='loss'>-6%</td><td>1.0</td><td>0.9</td><td class='loss'>-9%</td><td>3.0</td><td>2.9</td><td class='loss'>-3%</td></tr></tbody></table></div>
 </div></section>
 
+<section class="band alt" id="cumulative"><div class="wrap">
+<h2>Adding it all up: a year of sun, step by step</h2>
+<p class="note" style="margin-bottom:6px;max-width:86ch">Total hours of direct sun in a whole year, built up in steps. <b>Today</b> is the neighbourhood as built, with the CCEAI and The Hive (2102 Keith Drive, nearly complete). <b>+ 1155 E 6th</b> adds the planned towers across from VCC-Clark station (35, 35 and 19 storeys). <b>+ City towers</b> then adds the six VCC towers from the City's Phase 2 concept. <b>+ Lower option</b> adds instead the mid-rise layout with the same floor area, so the same number of homes, at no more than 13 storeys. Each step keeps everything before it, so the gap between bars is the sun that step takes away.</p>
+<div class="ctrls" id="cumwin" role="group" aria-label="Time of day" style="margin-top:14px"><button data-w="day">Whole day, every day</button><button data-w="afterwork">Weekdays 3:30 to 6 pm</button><button data-w="morning">Mornings 7 to 10 am</button><button data-w="weekend">Weekends 10 am to 4 pm</button></div>
+<div class="key" id="cumkey" style="margin:0 0 6px"></div>
+<div id="cumchart" class="cumchart"></div>
+<div id="cumtip" class="cumtip" hidden></div>
+<p class="note" id="cumread"></p>
+<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Show the numbers as a table</summary><div class="scroll"><table id="cumtable" style="margin-top:8px"></table></div></details>
+<p class="note">Method: the same 1 m surface model, sun path and ray test as the 3D viewers, with the sun traced every 10 minutes on one day in every seven through 2026 and scaled to the year (261 weekdays, 104 weekend days). Clock times are local, with daylight time from March 8 to November 1. Hours are averaged over each area, so 100 hours means every spot gets 100 hours on average. Buildings east of McLean Drive and north of Great Northern Way are outside the model, which affects every step equally. Figures for the 1155 E 6th towers are indicative massing from the June 2024 drawings, not an approved design. Run December 8, 2026.</p>
+</div></section>
+<style>
+#cumulative{--s0:#8a8f98;--s1:#c98a1a;--s2:#d7301f;--s3:light-dark(#2f6db5,#5b95d6)}
+.cumchart{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr);gap:0 14px;margin-top:6px;position:relative}
+.cumchart .pl{font:600 14px Inter,sans-serif;padding-top:10px;border-top:1px solid var(--line)}
+.cumchart .grp{padding:10px 0 12px;border-top:1px solid var(--line)}
+.cumchart .row{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:8px;align-items:center;height:16px;margin-bottom:2px}
+.cumchart .trk{position:relative;height:12px}
+.cumchart .trk i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;min-width:2px}
+.cumchart .row:hover .trk i{filter:brightness(1.12)}
+.cumchart .val{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.cumchart .val s{text-decoration:none;color:var(--mute)}
+.cumchart .val b.dn{color:var(--red)}
+.cumtip{position:fixed;z-index:5;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.12);max-width:22em}
+.cumtip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media(max-width:600px){.cumchart{grid-template-columns:1fr}.cumchart .pl{border-top:0;padding-top:4px}.cumchart .grp{border-top:0;padding-top:2px}}
+</style>
+<script>
+(function(){
+const D={"annual": {"today": {"day": {"roof": 3660.0, "courtyard": 1401.0, "garden": 3005.0, "park": 3598.0, "south": 3688.0, "school": 3512.0}, "morning": {"roof": 582.0, "courtyard": 171.0, "garden": 313.0, "park": 655.0, "south": 774.0, "school": 752.0}, "afterwork": {"roof": 505.0, "courtyard": 221.0, "garden": 439.0, "park": 421.0, "south": 429.0, "school": 412.0}, "weekend": {"roof": 582.0, "courtyard": 242.0, "garden": 553.0, "park": 587.0, "south": 579.0, "school": 555.0}}, "plus1155": {"day": {"roof": 3660.0, "courtyard": 1401.0, "garden": 3005.0, "park": 3487.0, "south": 3688.0, "school": 3512.0}, "morning": {"roof": 582.0, "courtyard": 171.0, "garden": 313.0, "park": 604.0, "south": 774.0, "school": 752.0}, "afterwork": {"roof": 505.0, "courtyard": 221.0, "garden": 439.0, "park": 421.0, "south": 429.0, "school": 412.0}, "weekend": {"roof": 582.0, "courtyard": 242.0, "garden": 553.0, "park": 587.0, "south": 579.0, "school": 555.0}}, "draft": {"day": {"roof": 2933.0, "courtyard": 1093.0, "garden": 2434.0, "park": 3309.0, "south": 3689.0, "school": 3440.0}, "morning": {"roof": 582.0, "courtyard": 171.0, "garden": 313.0, "park": 463.0, "south": 774.0, "school": 752.0}, "afterwork": {"roof": 203.0, "courtyard": 84.0, "garden": 217.0, "park": 421.0, "south": 429.0, "school": 412.0}, "weekend": {"roof": 545.0, "courtyard": 222.0, "garden": 526.0, "park": 576.0, "south": 579.0, "school": 555.0}}, "lower": {"day": {"roof": 3469.0, "courtyard": 1350.0, "garden": 2912.0, "park": 3417.0, "south": 3680.0, "school": 3495.0}, "morning": {"roof": 582.0, "courtyard": 171.0, "garden": 313.0, "park": 546.0, "south": 774.0, "school": 752.0}, "afterwork": {"roof": 500.0, "courtyard": 220.0, "garden": 438.0, "park": 421.0, "south": 429.0, "school": 412.0}, "weekend": {"roof": 582.0, "courtyard": 242.0, "garden": 553.0, "park": 583.0, "south": 579.0, "school": 555.0}}}, "places": [["roof", "Co-op solar roof"], ["courtyard", "Co-op courtyard"], ["garden", "Community garden"], ["park", "China Creek North Park"], ["south", "China Creek South Park"], ["school", "Queen Alexandra grounds"]]};
+const SC=[["today","Today","var(--s0)"],["plus1155","+ 1155 E 6th (planned)","var(--s1)"],["draft","+ City towers","var(--s2)"],["lower","+ Lower option instead","var(--s3)"]];
+const WN={day:"whole day, every day",afterwork:"weekdays 3:30 to 6 pm",morning:"mornings 7 to 10 am",weekend:"weekends 10 am to 4 pm"};
+let w="afterwork";const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString("en-CA");
+const pct=(a,b)=>b>0?Math.round(100*(a-b)/b):0;
+$("cumkey").innerHTML=SC.map(([k,l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join("");
+function draw(){
+  const A=D.annual,mx=Math.max(...D.places.flatMap(([p])=>SC.map(([k])=>A[k][w][p]))),tip=$("cumtip");
+  let h="";
+  for(const[p,l]of D.places){const t=A.today[w][p];
+    h+=`<div class="pl">${l}</div><div class="grp">`+SC.map(([k,lab,c])=>{const v=A[k][w][p],d=pct(v,t);
+      const dl=k==="today"?"":d===0?" <s>no change</s>":` <b class="${d<0?"dn":""}">${d>0?"+":""}${d}%</b>`;
+      return `<div class="row" data-p="${l}" data-k="${lab}" data-v="${v}" data-d="${k==="today"?"":d}" data-c="${c}"><div class="trk"><i style="width:${(100*v/mx).toFixed(2)}%;background:${c}"></i></div><div class="val">${fmt(v)} h${dl}</div></div>`;}).join("")+`</div>`;}
+  $("cumchart").innerHTML=h;
+  $("cumchart").querySelectorAll(".row").forEach(r=>{
+    r.addEventListener("pointerenter",e=>{const x=r.dataset;tip.innerHTML=`<b>${x.p}</b><br><i style="background:${x.c}"></i>${x.k}: ${fmt(+x.v)} hours a year, ${WN[w]}${x.d!==""?`<br>${+x.d===0?"No change":(+x.d>0?"+":"")+x.d+"%"} compared with today`:""}`;tip.hidden=false;});
+    r.addEventListener("pointermove",e=>{tip.style.left=Math.min(e.clientX+14,innerWidth-260)+"px";tip.style.top=(e.clientY+14)+"px";});
+    r.addEventListener("pointerleave",()=>tip.hidden=true);});
+  $("cumtable").innerHTML=`<thead><tr><th>Place</th><th>Step</th><th>Hours a year</th><th>Change from today</th></tr></thead><tbody>`+
+    D.places.map(([p,l])=>SC.map(([k,lab])=>{const v=A[k][w][p],d=pct(v,A.today[w][p]);return `<tr><td>${k==="today"?l:""}</td><td>${lab}</td><td>${fmt(v)}</td><td class="${d<0?"loss":""}">${k==="today"?"":d+"%"}</td></tr>`;}).join("")).join("")+"</tbody>";
+  const r=A.today[w].roof,rd=A.draft[w].roof,rl=A.lower[w].roof,g=A.today[w].garden,gd=A.draft[w].garden,gl=A.lower[w].garden;
+  $("cumread").innerHTML=`For the ${WN[w]}: the co-op's solar roof gets ${fmt(r)} hours a year today, ${fmt(rd)} with the City towers (${pct(rd,r)}%) and ${fmt(rl)} with the lower option (${pct(rl,r)}%). The community garden gets ${fmt(g)} hours, ${fmt(gd)} with the City towers (${pct(gd,g)}%) and ${fmt(gl)} with the lower option (${pct(gl,g)}%).`;
+  $("cumwin").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w));
+}
+$("cumwin").addEventListener("click",e=>{const b=e.target.closest("button");if(b){w=b.dataset.w;draw();}});
+draw();
+})();
+</script>
+
 <section class="band"><div class="wrap two">
 <div>
 <h2>The loss starts around 2:30 pm and lasts until sunset</h2>
