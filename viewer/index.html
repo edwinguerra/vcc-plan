@@ -362,7 +362,7 @@ function buildScene(){
   // sun marker
   sunBall=new THREE.Mesh(new THREE.SphereGeometry(9,24,16),new THREE.MeshBasicMaterial({color:0xf2c94c,fog:false}));scene.add(sunBall);
   // labels for places
-  addPlace("Co-op",10,122,32,"");addPlace("Garden",-20,66,28,"g");addPlace("China Creek North Park",...M.parkLabel,"g");addPlace("CCEAI (under construction)",-135,305,44,"");addPlace("VCC-Clark SkyTrain station",20,426,24,"t");addPlace("The Hive (nearly complete)",30,372,46,"");addPlace("1155 E 6th Ave towers (planned)",-125,400,131,"p",()=>CTX.planned);
+  addPlace("Co-op",10,122,32,"");addPlace("Garden",-20,66,28,"g");addPlace("China Creek North Park",...M.parkLabel,"g");addPlace("CCEAI (under construction)",-135,305,44,"");addPlace("VCC-Clark SkyTrain station",20,426,24,"t");addPlace("The Hive (nearly complete)",30,372,46,"");addPlace("1155 E 6th Ave towers (planned)",-165,400,131,"p",()=>CTX.planned);
   {const r=M.outl.south.reduce((a,b)=>b.length>a.length?b:a);let x=0,y=0;for(const[a,b]of r){x+=a;y+=b;}x/=r.length;y/=r.length;addPlace("China Creek South Park",x,y,terrainZ(x,y)+8,"s");}addPlace("Queen Alexandra Elementary",200,-15,terrainZ(200,-15)+10,"q");
   window.addEventListener("resize",resize);new ResizeObserver(resize).observe(stage);resize();
   setView("over");
