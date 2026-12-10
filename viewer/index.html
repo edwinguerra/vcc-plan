@@ -37,9 +37,8 @@ h1{font:600 clamp(24px,3vw,36px)/1.08 "Space Grotesk",Inter,sans-serif;letter-sp
 .labels span.place.g{color:#1c6b37}
 .labels span.place.s{color:#0e7c72}.labels span.place.q{color:#9a4f00}.labels span.place.r{color:#2b2f36;font-size:13px;letter-spacing:.04em;text-transform:uppercase}.labels span.place.t{color:#fff;background:#2a528c;padding:1px 6px;border-radius:3px;text-shadow:none}.labels span.place.p{color:#7a4a00}
 .hint{position:absolute;left:10px;bottom:10px;font-size:12px;color:#2b2d31;background:rgba(255,255,255,.85);padding:4px 8px;border-radius:4px}
-.views{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:70%}
-.views button{font:600 12px Inter,sans-serif;padding:6px 9px;border:0;border-radius:4px;background:rgba(255,255,255,.9);color:#16181c;cursor:pointer}
-.views button:hover{background:#fff}
+.views{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border-radius:6px;background:rgba(255,255,255,.9);font:600 12px Inter,sans-serif;color:#16181c}
+.views select{font:600 12px Inter,sans-serif;padding:5px 6px;border:1px solid #c9c4ba;border-radius:4px;background:#fff;color:#16181c;cursor:pointer;max-width:calc(100vw - 110px)}
 #status{position:absolute;inset:0;display:grid;place-items:center;font:600 16px Inter,sans-serif;color:#2b2d31}
 .side{display:flex;flex-direction:column;gap:14px}
 .box{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg)}
@@ -95,7 +94,7 @@ select{font:14px Inter,sans-serif;padding:5px 6px;border:1px solid var(--line);b
 <div class="stage" id="stage">
 <div id="status">Loading the site model...</div>
 <div class="labels" id="labels"></div>
-<div class="views" id="views"><button data-v="over">Overview</button><button data-v="coop">Behind the co-op</button><button data-v="keith">Down Keith Drive</button><button data-v="bway">From Broadway, looking northeast</button><button data-v="park">From North Park</button><button data-v="sky">From the SkyTrain, looking southwest</button><button data-v="cross">From the East Van Cross</button><button data-v="top">Plan view</button><button data-v="all">Plan view, whole area</button></div>
+<label class="views"><span>View</span><select id="views" aria-label="Viewpoint"><option value="" hidden>Your own view</option><option value="over" selected>Overview</option><option value="coop">Behind the co-op</option><option value="keith">Down Keith Drive</option><option value="bway">From Broadway, looking northeast</option><option value="park">From North Park</option><option value="sky">From the SkyTrain, looking southwest</option><option value="cross">From the East Van Cross</option><option value="top">Plan view</option><option value="all">Plan view, whole area</option></select></label>
 <div class="hint">Drag a tower or its podium to move them together. Drag elsewhere to orbit, scroll or pinch to zoom.</div>
 </div>
 <div class="legend"><span><i id="shleg" style="background:#5b2c6f;opacity:.82"></i><b id="shlegt" style="font-weight:400">Shade</b></span><span><i style="background:#b9babd"></i>Proposed tower</span><span><i style="background:#d9cbb4"></i>Podium (assumed height)</span><span><i style="background:#7fb1dc"></i>Co-op</span><span><i style="background:#8cc79c"></i>Community garden</span><span><i style="background:#cfe3bf;box-shadow:inset 0 0 0 2px #1c6b37"></i>China Creek North Park</span><span><i style="background:#cfe3bf;box-shadow:inset 0 0 0 2px #0e7c72"></i>China Creek South Park</span><span><i style="background:#efebe3;box-shadow:inset 0 0 0 2px #b35c00"></i>Queen Alexandra Elementary school grounds</span><span><i style="background:#c7cdd6"></i>The Hive, 2102 Keith Dr (nearly complete)</span><span><i style="background:#e9c58a"></i>1155 E 6th Ave towers (planned)</span><span><i style="background:#4a6fa5"></i>VCC-Clark SkyTrain station and line</span><span><i style="background:#fbfaf6;box-shadow:inset 0 0 0 2px #8f8a80"></i>Broadway and Clark Drive</span><span><i style="background:#f2c94c"></i>Sun and its path for the day</span></div>
@@ -394,7 +393,8 @@ function setView(k){
     const[p,t]=VIEWS[k];camera.position.set(...p);controls.target.set(...t);controls.update();
   }
   if(pathLine)pathLine.visible=!PLANALL;if(was!==PLANALL)applySun();}
-$("views").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v);});
+$("views").addEventListener("change",e=>{if(e.target.value)setView(e.target.value);});
+for(const ev of["pointerdown","wheel"])$("stage").addEventListener(ev,e=>{if(!e.target.closest(".views")&&!drag)$("views").value="";},{passive:true});
 
 /* ---------- towers ---------- */
 function makeTowerMesh(t){
