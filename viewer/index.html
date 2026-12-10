@@ -95,7 +95,7 @@ select{font:14px Inter,sans-serif;padding:5px 6px;border:1px solid var(--line);b
 <div class="stage" id="stage">
 <div id="status">Loading the site model...</div>
 <div class="labels" id="labels"></div>
-<div class="views" id="views"><button data-v="over">Overview</button><button data-v="coop">Behind the co-op</button><button data-v="keith">Down Keith Drive</button><button data-v="bway">From Broadway, looking northeast</button><button data-v="park">From North Park</button><button data-v="top">Plan view</button><button data-v="all">Plan view, whole area</button></div>
+<div class="views" id="views"><button data-v="over">Overview</button><button data-v="coop">Behind the co-op</button><button data-v="keith">Down Keith Drive</button><button data-v="bway">From Broadway, looking northeast</button><button data-v="park">From North Park</button><button data-v="sky">With the SkyTrain</button><button data-v="cross">From the East Van Cross</button><button data-v="top">Plan view</button><button data-v="all">Plan view, whole area</button></div>
 <div class="hint">Drag a tower or its podium to move them together. Drag elsewhere to orbit, scroll or pinch to zoom.</div>
 </div>
 <div class="legend"><span><i id="shleg" style="background:#5b2c6f;opacity:.82"></i><b id="shlegt" style="font-weight:400">Shade</b></span><span><i style="background:#b9babd"></i>Proposed tower</span><span><i style="background:#d9cbb4"></i>Podium (assumed height)</span><span><i style="background:#7fb1dc"></i>Co-op</span><span><i style="background:#8cc79c"></i>Community garden</span><span><i style="background:#cfe3bf;box-shadow:inset 0 0 0 2px #1c6b37"></i>China Creek North Park</span><span><i style="background:#cfe3bf;box-shadow:inset 0 0 0 2px #0e7c72"></i>China Creek South Park</span><span><i style="background:#efebe3;box-shadow:inset 0 0 0 2px #b35c00"></i>Queen Alexandra Elementary school grounds</span><span><i style="background:#c7cdd6"></i>The Hive, 2102 Keith Dr (nearly complete)</span><span><i style="background:#e9c58a"></i>1155 E 6th Ave towers (planned)</span><span><i style="background:#4a6fa5"></i>VCC-Clark SkyTrain station and line</span><span><i style="background:#fbfaf6;box-shadow:inset 0 0 0 2px #8f8a80"></i>Broadway and Clark Drive</span><span><i style="background:#f2c94c"></i>Sun and its path for the day</span></div>
@@ -368,16 +368,18 @@ function buildScene(){
   meshCoop=merged(M.blds.filter(b=>b.c),0x9cc5ea);
   meshPod=merged(M.blds.filter(b=>b.k===2&&!b.tw),0xd9cbb4);
   meshHive=merged(M.blds.filter(b=>b.x==="hive"),0xc7cdd6);meshStn=merged(M.blds.filter(b=>b.x==="stn"),0x4a6fa5);meshPlan=merged(M.blds.filter(b=>b.k===3),0xe9c58a);meshPlan.visible=CTX.planned&&st.mode!=="today";
+  // East Van Cross (Ken Lum, 2010), NW corner of Clark Drive and E 6th Ave, about 17 m tall, position approximate
+  {const g=terrainZ(102,362);merged([{p:[[101.3,361.3],[102.7,361.3],[102.7,362.7],[101.3,362.7]],b:g,t:g+17},{p:[[98,361.3],[106,361.3],[106,362.7],[98,362.7]],b:g+10.3,t:g+11.7}],0xf7f4ec);}
   // sun marker
   sunBall=new THREE.Mesh(new THREE.SphereGeometry(9,24,16),new THREE.MeshBasicMaterial({color:0xf2c94c,fog:false}));scene.add(sunBall);
   // labels for places
-  addPlace("Co-op",10,122,32,"");addPlace("Garden",-20,66,28,"g");addPlace("China Creek North Park",...M.parkLabel,"g");addPlace("CCEAI (under construction)",-135,305,44,"");addPlace("VCC-Clark SkyTrain station",20,426,24,"t");addPlace("The Hive (nearly complete)",30,372,46,"");addPlace("1155 E 6th Ave towers (planned)",-165,400,131,"p",()=>CTX.planned&&st.mode!=="today");
+  addPlace("Co-op",10,122,32,"");addPlace("Garden",-20,66,28,"g");addPlace("China Creek North Park",...M.parkLabel,"g");addPlace("CCEAI (under construction)",-135,305,44,"");addPlace("VCC-Clark SkyTrain station",20,426,24,"t");addPlace("East Van Cross",102,362,terrainZ(102,362)+21,"");addPlace("The Hive (nearly complete)",30,372,46,"");addPlace("1155 E 6th Ave towers (planned)",-165,400,131,"p",()=>CTX.planned&&st.mode!=="today");
   {const r=M.outl.south.reduce((a,b)=>b.length>a.length?b:a);let x=0,y=0;for(const[a,b]of r){x+=a;y+=b;}x/=r.length;y/=r.length;addPlace("China Creek South Park",x,y,terrainZ(x,y)+8,"s");}addPlace("Queen Alexandra Elementary",200,-15,terrainZ(200,-15)+10,"q");
   window.addEventListener("resize",resize);new ResizeObserver(resize).observe(stage);resize();
   setView("over");
 }
 function resize(){const s=$("stage");const w=s.clientWidth,h=s.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-const VIEWS={over:[[-500,420,400],[-130,10,-80]],coop:[[175,30,-75],[-45,50,25]],keith:[[0,70,-230],[-30,10,40]],park:[[-560,120,-330],[-160,25,-90]],top:[[-100,1150,-19],[-100,0,-20]],bway:[[-140,11.5,120],[10,38,0]]};
+const VIEWS={over:[[-500,420,400],[-130,10,-80]],coop:[[175,30,-75],[-45,50,25]],keith:[[0,70,-230],[-30,10,40]],park:[[-560,120,-330],[-160,25,-90]],top:[[-100,1150,-19],[-100,0,-20]],bway:[[-140,11.5,120],[10,38,0]],sky:[[270,95,-490],[0,15,-190]],cross:[[132,7.6,-252],[-70,55,-40]]};
 var PLANALL=false;
 function setView(k){
   const was=PLANALL;PLANALL=k==="all";
